@@ -12,6 +12,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using GameNetcodeStuff;
 using Unity.Netcode;
+using LethalLegends.Patches;
 
 namespace LethalLegends
 {
@@ -46,8 +47,9 @@ namespace LethalLegends
             AchievementIcons.Initialize(BepInEx.Paths.PluginPath);
 
             // Patches Harmony
+            // Safe Harmony patch loading
             Harmony harmony = new Harmony("com.lethallegends.mod");
-            harmony.PatchAll();
+            SafePatchLoader.ApplyAll(harmony);
 
             // Raccourcis clavier
             keybinds = new LethalLegendsKeybinds();
