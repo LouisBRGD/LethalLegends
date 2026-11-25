@@ -47,6 +47,11 @@ namespace LethalLegends.UI
         private static GUIStyle? buttonStyle;
         private static GUIStyle? iconStyle;
         private static GUIStyle? statusStyle;
+        private static GUIStyle? cardNameStyle;
+        private static GUIStyle? cardDescriptionStyle;
+        private static GUIStyle? cardTitleStyle;
+        private static GUIStyle? cardStatusStyle;
+        private static GUIStyle? rarityStyle;
 
         private static void InitializeStyles()
         {
@@ -58,6 +63,11 @@ namespace LethalLegends.UI
             buttonStyle ??= MakeStyle(15, Color.white, true, false, TextAnchor.MiddleCenter);
             iconStyle ??= MakeStyle(30, Gold, false, false, TextAnchor.MiddleCenter);
             statusStyle ??= MakeStyle(13, Green, true, false, TextAnchor.MiddleCenter);
+            cardNameStyle ??= MakeStyle(18, Color.white, true, true, TextAnchor.MiddleCenter);
+            cardDescriptionStyle ??= MakeStyle(14, Muted, false, true, TextAnchor.MiddleCenter);
+            cardTitleStyle ??= MakeStyle(13, Gold, false, true, TextAnchor.MiddleCenter);
+            cardStatusStyle ??= MakeStyle(12, Green, true, false, TextAnchor.MiddleCenter);
+            rarityStyle ??= MakeStyle(12, Color.white, true, false, TextAnchor.MiddleCenter);
         }
 
         private static GUIStyle MakeStyle(int size, Color color, bool bold = false,
@@ -212,58 +222,250 @@ namespace LethalLegends.UI
             GUI.Label(new Rect(area.x + 2f, area.y + 193f, area.width - 4f, 28f),
                 $"{filtered.Count} SUCCÈS", goldStyle!);
 
-            Rect scrollArea = new Rect(area.x, area.y + 225f,
-                area.width, Mathf.Max(0f, area.height - 225f));
-            GUILayout.BeginArea(scrollArea);
-            scrollPosition = GUILayout.BeginScrollView(scrollPosition, false, true);
+            Rect scrollArea = new Rect(
+    area.x,
+    area.y + 225f,
+    area.width,
+    Mathf.Max(0f, area.height - 225f)
+);
+
+            const float cardHeight = 266f;
+            const float cardSpacing = 14f;
+            const float minCardWidth = 220f;
+
+            float availableWidth = scrollArea.width - 22f;
+
+            int columns = Mathf.Clamp(
+                Mathf.FloorToInt(
+                    (availableWidth + cardSpacing) /
+                    (minCardWidth + cardSpacing)
+                ),
+                1,
+                4
+            );
+
+            float cardWidth =
+                (availableWidth - (columns - 1) * cardSpacing) / columns;
+
+            int rows = Mathf.CeilToInt(
+                (float)filtered.Count / columns
+            );
+
+            float contentHeight = Mathf.Max(
+                scrollArea.height - 1f,
+                rows * (cardHeight + cardSpacing)
+            );
+
+            Rect contentRect = new Rect(
+                0f,
+                0f,
+                availableWidth,
+                contentHeight
+            );
+
+            scrollPosition = GUI.BeginScrollView(
+                scrollArea,
+                scrollPosition,
+                contentRect,
+                false,
+                true
+            );
+
             if (filtered.Count == 0)
-                GUILayout.Label("Aucun succès pour ces filtres.", mutedStyle!);
-            foreach (AchievementDefinition achievement in filtered)
             {
-                DrawAchievementCard(achievement);
-                GUILayout.Space(12f);
+                GUI.Label(
+                    new Rect(0f, 0f, availableWidth, 40f),
+                    "Aucun succès pour ces filtres.",
+                    mutedStyle!
+                );
             }
-            GUILayout.EndScrollView();
-            GUILayout.EndArea();
-        }
 
-        private static void DrawAchievementCard(AchievementDefinition achievement)
-        {
-            bool unlocked = AchievementManager.IsUnlocked(achievement.Id);
-            bool secret = !unlocked && achievement.Visibility == AchievementVisibility.Secret;
-            string name = secret ? "???" : achievement.Name;
-            string description = secret ? "Succès secret"
-                : !unlocked && achievement.Visibility == AchievementVisibility.Hint
-                    ? "Indice : " + achievement.Hint : achievement.Description;
-            string title = unlocked ? "Titre : " + achievement.Title : "Titre : ???";
-            string symbol = secret ? "?" : achievement.Id switch
+            for (int i = 0; i < filtered.Count; i++)
             {
-                "first_death" => "X",
-                "first_steps" => ">>",
-                "curious" => "?",
-                _ => "*"
-            };
+                int column = i % columns;
+                int row = i / columns;
 
-            Rect card = GUILayoutUtility.GetRect(100f, 124f, GUILayout.ExpandWidth(true));
-            CartoonUI.DrawRoundedRect(card, CardBackground, 18);
-            Rect iconRect = new Rect(card.x + 17f, card.y + 28f, 68f, 68f);
-            CartoonUI.DrawRoundedRect(iconRect, ButtonBackground, 16);
-            Texture2D? icon = secret ? null : AchievementIcons.Get(achievement.Id);
-            if (icon != null) GUI.DrawTexture(iconRect, icon, ScaleMode.ScaleToFit);
-            else GUI.Label(iconRect, symbol, iconStyle!);
+                Rect card = new Rect(
+                    column * (cardWidth + cardSpacing),
+                    row * (cardHeight + cardSpacing),
+                    cardWidth,
+                    cardHeight
+                );
 
-            float contentX = card.x + 105f;
-            float contentWidth = Mathf.Max(80f, card.width - 250f);
-            GUI.Label(new Rect(contentX, card.y + 12f, contentWidth, 28f), name, textStyle!);
-            GUI.Label(new Rect(contentX, card.y + 42f, card.width - 125f, 48f),
-                description, mutedStyle!);
-            GUI.Label(new Rect(contentX, card.y + 94f, card.width - 125f, 24f),
-                title, goldStyle!);
-            GUI.Label(new Rect(card.xMax - 127f, card.y + 12f, 115f, 28f),
-                unlocked ? "OBTENU" : "VERROUILLÉ",
-                unlocked ? statusStyle! : mutedStyle!);
+                DrawAchievementCard(filtered[i], card);
+            }
+
+            GUI.EndScrollView();
         }
 
+        // ============================================================
+        // ACHIEVEMENT GRID CARDS
+        // ============================================================
+
+        private static void DrawAchievementCard(
+            AchievementDefinition achievement,
+            Rect card)
+        {
+            bool unlocked =
+                AchievementManager.IsUnlocked(achievement.Id);
+
+            bool secret =
+                !unlocked &&
+                achievement.Visibility == AchievementVisibility.Secret;
+
+            string name = secret
+                ? "???"
+                : achievement.Name;
+
+            string description = secret
+                ? "Succès secret"
+                : !unlocked &&
+                  achievement.Visibility == AchievementVisibility.Hint
+                    ? "Indice : " + achievement.Hint
+                    : achievement.Description;
+
+            string title = unlocked
+                ? "Titre : " + achievement.Title
+                : "Titre : ???";
+
+            string symbol = unlocked ? "*" : "?";
+
+            // Card background
+            Color background = unlocked
+                ? CardBackground
+                : Sidebar;
+
+            Color rarityColor =
+                AchievementRarityUI.GetColor(achievement.Rarity);
+
+            if (secret)
+            {
+                rarityColor = Muted;
+            }
+
+            Color borderColor = unlocked
+                ? rarityColor
+                : Color.Lerp(rarityColor, Background, 0.65f);
+
+            CartoonUI.DrawRoundedBorder(
+                card,
+                background,
+                borderColor,
+                16,
+                2
+            );
+
+            // Achievement icon
+            const float iconSize = 86f;
+
+            Rect iconRect = new Rect(
+                card.center.x - iconSize / 2f,
+                card.y + 14f,
+                iconSize,
+                iconSize
+            );
+
+            CartoonUI.DrawRoundedBorder(
+                iconRect,
+                ButtonBackground,
+                borderColor,
+                14,
+                2
+            );
+
+            // ============================================================
+            // ACHIEVEMENT ICON VISIBILITY
+            // ============================================================
+
+            Texture2D? icon = unlocked
+                ? AchievementIcons.Get(achievement.Id)
+                : null;
+
+            if (icon != null)
+            {
+                GUI.DrawTexture(
+                    new Rect(
+                        iconRect.x + 4f,
+                        iconRect.y + 4f,
+                        iconRect.width - 8f,
+                        iconRect.height - 8f
+                    ),
+                    icon,
+                    ScaleMode.ScaleToFit
+                );
+            }
+            else
+            {
+                GUI.Label(iconRect, symbol, iconStyle!);
+            }
+
+            // Achievement name
+            GUI.Label(
+                new Rect(
+                    card.x + 10f,
+                    card.y + 106f,
+                    card.width - 20f,
+                    40f
+                ),
+                name,
+                cardNameStyle!
+            );
+
+            // Achievement description
+            GUI.Label(
+                new Rect(
+                    card.x + 12f,
+                    card.y + 146f,
+                    card.width - 24f,
+                    48f
+                ),
+                description,
+                cardDescriptionStyle!
+            );
+
+            // Associated title
+            GUI.Label(
+                new Rect(
+                    card.x + 10f,
+                    card.y + 194f,
+                    card.width - 20f,
+                    22f
+                ),
+                title,
+                cardTitleStyle!
+            );
+
+            // Unlock status
+            Color previousStatusColor =
+                cardStatusStyle!.normal.textColor;
+
+            cardStatusStyle.normal.textColor =
+                unlocked ? Green : Muted;
+
+            GUI.Label(
+                new Rect(
+                    card.x + 10f,
+                    card.y + 216f,
+                    card.width - 20f,
+                    20f
+                ),
+                unlocked ? "OBTENU" : "VERROUILLÉ",
+                cardStatusStyle
+            );
+
+            cardStatusStyle.normal.textColor =
+                previousStatusColor;
+
+            // ============================================================
+            // RARITY LABEL
+            // ============================================================
+            rarityStyle!.normal.textColor = rarityColor;
+            GUI.Label(
+                new Rect(card.x + 10f, card.y + 238f, card.width - 20f, 20f),
+                secret ? "???" : AchievementRarityUI.GetLabel(achievement.Rarity),
+                rarityStyle
+            );
+        }
         private static void DrawTitles(Rect area)
         {
             CartoonUI.DrawRoundedRect(new Rect(area.x, area.y, area.width, 116f), Sidebar, 18);

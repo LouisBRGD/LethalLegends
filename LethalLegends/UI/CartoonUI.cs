@@ -1,12 +1,15 @@
-
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LethalLegends.UI
 {
     public static class CartoonUI
     {
-        // Crée une texture avec des coins arrondis
+        private static readonly Dictionary<(int, int, int), Texture2D> cache = new();
+
+        // ============================================================
+        // ROUNDED TEXTURE GENERATION
+        // ============================================================
         public static Texture2D CreateRoundedTexture(
             int width,
             int height,
@@ -54,9 +57,9 @@ namespace LethalLegends.UI
                         dx * dx + dy * dy
                     );
 
-                    float alpha = Mathf.Clamp01(
-                        radius - distance + 0.5f
-                    );
+                    float alpha = radius == 0
+                        ? 1f
+                        : Mathf.Clamp01(radius - distance + 0.5f);
 
                     Color pixelColor = color;
                     pixelColor.a *= alpha;
@@ -71,38 +74,83 @@ namespace LethalLegends.UI
             return texture;
         }
 
-        // Dessine un rectangle arrondi
+        // ============================================================
+        // ROUNDED BORDERS
+        // ============================================================
+        public static void DrawRoundedBorder(
+            Rect rect,
+            Color background,
+            Color borderColor,
+            int radius = 16,
+            int thickness = 2)
+        {
+            DrawRoundedRect(rect, borderColor, radius);
+
+            Rect inner = new Rect(
+                rect.x + thickness,
+                rect.y + thickness,
+                rect.width - thickness * 2,
+                rect.height - thickness * 2
+            );
+
+            DrawRoundedRect(
+                inner,
+                background,
+                Mathf.Max(0, radius - thickness)
+            );
+        }
+
+        // ============================================================
+        // ROUNDED RECTANGLES
+        // ============================================================
         public static void DrawRoundedRect(
             Rect rect,
             Color color,
             int radius = 16)
         {
+            if (Event.current.type != EventType.Repaint)
+                return;
+
+            if (rect.width <= 0f || rect.height <= 0f)
+                return;
+
             int width = Mathf.Max(1, Mathf.CeilToInt(rect.width));
             int height = Mathf.Max(1, Mathf.CeilToInt(rect.height));
 
             Texture2D texture = GetCachedTexture(
                 width,
                 height,
-                radius,
-                color
+                radius
             );
 
-            GUI.DrawTexture(rect, texture);
+            Color previousColor = GUI.color;
+
+            try
+            {
+                GUI.color = previousColor * color;
+                GUI.DrawTexture(rect, texture);
+            }
+            finally
+            {
+                GUI.color = previousColor;
+            }
         }
 
-        // Cache les textures pour éviter de les recréer
-        // à chaque frame
-        private static readonly System.Collections.Generic
-            .Dictionary<string, Texture2D> cache = new();
-
+        // ============================================================
+        // SHARED TEXTURE CACHE
+        // ============================================================
         private static Texture2D GetCachedTexture(
             int width,
             int height,
-            int radius,
-            Color color)
+            int radius)
         {
-            string key =
-                $"{width}_{height}_{radius}_{ColorUtility.ToHtmlStringRGBA(color)}";
+            radius = Mathf.Clamp(
+                radius,
+                0,
+                Mathf.Min(width, height) / 2
+            );
+
+            var key = (width, height, radius);
 
             if (!cache.TryGetValue(key, out Texture2D texture)
                 || texture == null)
@@ -111,7 +159,7 @@ namespace LethalLegends.UI
                     width,
                     height,
                     radius,
-                    color
+                    Color.white
                 );
 
                 cache[key] = texture;

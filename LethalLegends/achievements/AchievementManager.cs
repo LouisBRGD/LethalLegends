@@ -62,7 +62,7 @@ namespace LethalLegends.Achievements
                 "Chair à canon",
                 AchievementVisibility.Classic,
                 "",
-                AchievementRarity.Legendary,
+                AchievementRarity.Hard,
                 AchievementCategory.Deaths
             ));
 
@@ -73,7 +73,7 @@ namespace LethalLegends.Achievements
                 "Promeneur du dimanche",
                 AchievementVisibility.Hint,
                 "Il faut bien commencer quelque part...",
-                AchievementRarity.Extreme,
+                AchievementRarity.Impossible,
                 AchievementCategory.Exploration
             ));
 

@@ -22,12 +22,6 @@ namespace LethalLegends.Titles
                 case AchievementRarity.Impossible:
                     return Hex("#9900FF");
 
-                case AchievementRarity.Legendary:
-                    return Hex("#FFB800");
-
-                case AchievementRarity.Extreme:
-                    return Color.red;
-
                 case AchievementRarity.Ultimate:
                     return GetRainbowColor();
 

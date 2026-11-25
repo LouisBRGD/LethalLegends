@@ -11,6 +11,11 @@ namespace LethalLegends.UI
         // Charge les illustrations depuis le dossier du mod
         public static void Initialize(string pluginDirectory)
         {
+            foreach (Texture2D texture in icons.Values)
+            {
+                UnityEngine.Object.Destroy(texture);
+            }
+
             icons.Clear();
 
             string iconsDirectory = System.IO.Path.Combine(
@@ -35,7 +40,7 @@ namespace LethalLegends.UI
 
                 Texture2D texture = new Texture2D(2, 2);
 
-                if (ImageConversion.LoadImage(texture, bytes))
+                if (ImageConversion.LoadImage(texture, bytes, true))
                 {
                     texture.filterMode = FilterMode.Bilinear;
                     icons[id] = texture;
