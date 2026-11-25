@@ -13,6 +13,7 @@ using UnityEngine.InputSystem;
 using GameNetcodeStuff;
 using Unity.Netcode;
 using LethalLegends.Patches;
+using LethalLegends.Tracking;
 
 namespace LethalLegends
 {
@@ -45,6 +46,9 @@ namespace LethalLegends
 
             // Chargement des icônes
             AchievementIcons.Initialize(BepInEx.Paths.PluginPath);
+
+            // sons
+            AchievementSounds.Initialize(Config);
 
             // Patches Harmony
             // Safe Harmony patch loading
@@ -183,24 +187,65 @@ namespace LethalLegends
             );
         }
 
-        // Ouverture / fermeture du menu
+        // ============================================================
+        // MENU AVAILABILITY
+        // ============================================================
+
+        private bool CanOpenAchievementsMenu()
+        {
+            if (GameNetworkManager.Instance == null)
+                return false;
+
+            PlayerControllerB player =
+                GameNetworkManager.Instance.localPlayerController;
+
+            if (player == null)
+                return false;
+
+            // Terminal
+            if (player.inTerminalMenu)
+                return false;
+
+            // Chat
+            if (player.isTypingChat)
+                return false;
+
+            // Menu pause et autres interfaces utilisant le curseur
+            if (Cursor.lockState != CursorLockMode.Locked)
+                return false;
+
+            if (Cursor.visible)
+                return false;
+
+            return true;
+        }
+
+        // ============================================================
+        // ACHIEVEMENTS MENU TOGGLE
+        // ============================================================
+
         private void OnToggleAchievementsMenu(
             InputAction.CallbackContext context)
         {
             if (achievementsMenuOpen)
             {
                 CloseAchievementsMenu();
+                return;
             }
-            else
-            {
-                achievementsMenuOpen = true;
-                Log.LogInfo("Menu des succès ouvert.");
-            }
+
+            if (!CanOpenAchievementsMenu())
+                return;
+
+            achievementsMenuOpen = true;
+
+            Log.LogInfo("Menu des succès ouvert.");
         }
 
         // Gestion du curseur et de la caméra
         private void LateUpdate()
         {
+            DeathResolver.Tick();
+
             if (!achievementsMenuOpen)
                 return;
 
@@ -253,6 +298,8 @@ namespace LethalLegends
 
         private void OnDestroy()
         {
+            DeathResolver.ResolvePendingDeath();
+
             if (keybinds != null)
             {
                 keybinds.OpenAchievements.performed -=

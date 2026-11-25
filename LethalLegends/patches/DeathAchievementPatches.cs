@@ -3,6 +3,7 @@ using GameNetcodeStuff;
 using HarmonyLib;
 using LethalLegends.Achievements;
 using UnityEngine;
+using LethalLegends.Tracking;
 
 namespace LethalLegends.Patches
 {
@@ -29,6 +30,10 @@ namespace LethalLegends.Patches
         private static void UnlockMonsterDeath(string monsterName, string achievementId)
         {
             LethalLegendsPlugin.Log.LogInfo($"[MONSTER] Death by {monsterName} confirmed!");
+            if (achievementId != "death_ramasseur_de_savonnette")
+            {
+                DeathResolver.ReportDeathType(achievementId);
+            }
             AchievementManager.Unlock(achievementId);
         }
 
@@ -70,6 +75,9 @@ namespace LethalLegends.Patches
             return player;
         }
 
+        // ============================================================
+        // SHARED COROUTINE DEATH TRACKING
+        // ============================================================
         private static IEnumerator TrackMonsterAnimationDeath(
             IEnumerator original,
             System.Func<PlayerControllerB?> getTarget,
@@ -78,32 +86,35 @@ namespace LethalLegends.Patches
         {
             PlayerControllerB? target = getTarget();
 
-            bool wasAlive =
+            bool canTrack =
                 target != null &&
                 target == LocalPlayer &&
                 !target.isPlayerDead;
 
             while (true)
             {
+                bool wasAlive =
+                    canTrack &&
+                    target != null &&
+                    target == LocalPlayer &&
+                    !target.isPlayerDead;
+
                 bool hasNext = original.MoveNext();
 
                 if (wasAlive && target != null && target.isPlayerDead)
                 {
                     UnlockMonsterDeath(monsterName, achievementId);
-                    wasAlive = false;
+                    canTrack = false;
+                }
+                else if (!wasAlive)
+                {
+                    canTrack = false;
                 }
 
                 if (!hasNext)
                     yield break;
 
                 yield return original.Current;
-
-                // Check again after the coroutine resumes.
-                if (wasAlive && target != null && target.isPlayerDead)
-                {
-                    UnlockMonsterDeath(monsterName, achievementId);
-                    wasAlive = false;
-                }
             }
         }
 

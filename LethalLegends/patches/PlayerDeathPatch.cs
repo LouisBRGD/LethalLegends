@@ -1,32 +1,37 @@
-
 using GameNetcodeStuff;
 using HarmonyLib;
-using LethalLegends.Achievements;
+using LethalLegends.Tracking;
 
 namespace LethalLegends.Patches
 {
+    // ============================================================
+    // LOCAL PLAYER DEATH
+    // ============================================================
+
     [HarmonyPatch(typeof(PlayerControllerB), "KillPlayer")]
     public static class PlayerDeathPatch
     {
-        [HarmonyPostfix]
-        private static void OnPlayerDeath(
+        [HarmonyPrefix]
+        private static void Prefix(
             PlayerControllerB __instance,
-            CauseOfDeath causeOfDeath)
+            out bool __state)
         {
-            if (!__instance.isPlayerDead)
+            __state =
+                __instance == GameNetworkManager.Instance?.localPlayerController &&
+                !__instance.isPlayerDead;
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.First)]
+        private static void Postfix(
+            PlayerControllerB __instance,
+            CauseOfDeath causeOfDeath,
+            bool __state)
+        {
+            if (!__state || !__instance.isPlayerDead)
                 return;
 
-            if (GameNetworkManager.Instance == null)
-                return;
-
-            if (__instance != GameNetworkManager.Instance.localPlayerController)
-                return;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[DEATH] Joueur local mort | Cause : {causeOfDeath}"
-            );
-
-            AchievementManager.Unlock("first_death");
+            DeathResolver.RegisterDeath(causeOfDeath);
         }
     }
 }

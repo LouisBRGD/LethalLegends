@@ -462,7 +462,7 @@ namespace LethalLegends.Achievements.Catalog
             yield return new AchievementDefinition(
                 "death_inutile",
                 "inutile",
-                "Mourir sans avoir ramassé un seul scrap",
+                "Mourir sans avoir rapporté le moindre scrap au vaisseau durant la journée",
                 "inutile",
                 AchievementVisibility.Secret,
                 "",
@@ -482,10 +482,10 @@ namespace LethalLegends.Achievements.Catalog
             );
 
             yield return new AchievementDefinition(
-                "death_noye",
-                "Noyé",
-                "Mourir à cause de la noyade dans une zone inondée",
-                "Noyé",
+                "death_colis_piege",
+                "Colis piégé",
+                "Mourir écrasé par une fusée de livraison",
+                "Colis piégé",
                 AchievementVisibility.Classic,
                 "",
                 AchievementRarity.Medium,
@@ -583,22 +583,10 @@ namespace LethalLegends.Achievements.Catalog
                 AchievementCategory.Deaths
             );
 
-            // TODO : rédiger et valider l’indice de ce succès.
-            yield return new AchievementDefinition(
-                "death_spacex",
-                "SpaceX",
-                "Mourir écrasé par le vaisseau",
-                "SpaceX",
-                AchievementVisibility.Hint,
-                "",
-                AchievementRarity.Hard,
-                AchievementCategory.Deaths
-            );
-
             yield return new AchievementDefinition(
                 "death_erreur_404",
                 "Erreur 404",
-                "Mourir à cause d'un téléporteur inversé",
+                "Mourir dans les 5 secondes suivant une téléportation inversée",
                 "Erreur 404",
                 AchievementVisibility.Secret,
                 "",
@@ -607,7 +595,7 @@ namespace LethalLegends.Achievements.Catalog
             );
 
             yield return new AchievementDefinition(
-                "death_jesus_chirst",
+                "death_jesus_christ",
                 "Jésus Chirst",
                 "Mourir en essayant de sauver un coéquipier",
                 "Jésus Chirst",
