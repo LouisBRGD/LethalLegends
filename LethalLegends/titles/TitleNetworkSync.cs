@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Netcode;
+using LethalLegends.Network;
 
 namespace LethalLegends.Titles
 {
@@ -24,6 +25,7 @@ namespace LethalLegends.Titles
             Shutdown();
 
             registeredManager = manager;
+            EnemyCombatNetworkSync.Initialize(manager);
 
             manager.CustomMessagingManager.RegisterNamedMessageHandler(
                 SubmitMessage,
@@ -206,6 +208,7 @@ namespace LethalLegends.Titles
 
                 manager.OnClientConnectedCallback -= OnClientConnected;
                 manager.OnClientDisconnectCallback -= OnClientDisconnected;
+                EnemyCombatNetworkSync.Shutdown();
             }
 
             registeredManager = null;

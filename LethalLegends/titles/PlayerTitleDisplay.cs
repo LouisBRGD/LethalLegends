@@ -11,6 +11,12 @@ namespace LethalLegends.Titles
     {
         private PlayerControllerB? player;
         private GameObject? titleObject;
+        private const float TitleRefreshInterval = 0.1f;
+        private float nextTitleRefreshTime;
+
+        private string cachedTitle = string.Empty;
+        private AchievementRarity cachedRarity = AchievementRarity.Easy;
+        private int lastUltimateFrame = -1;
         private TextMesh? titleText;
         private Material? titleMaterial;
 
@@ -73,6 +79,11 @@ namespace LethalLegends.Titles
                 );
             }
 
+            cachedTitle = string.Empty;
+            cachedRarity = AchievementRarity.Easy;
+            lastUltimateFrame = -1;
+            nextTitleRefreshTime = 0f;
+
             UpdateTitle();
         }
 
@@ -81,11 +92,28 @@ namespace LethalLegends.Titles
             if (player == null ||
                 titleObject == null ||
                 titleText == null)
-            {
                 return;
+
+            float currentTime = Time.unscaledTime;
+
+            if (currentTime >= nextTitleRefreshTime)
+            {
+                nextTitleRefreshTime =
+                    currentTime + TitleRefreshInterval;
+
+                UpdateTitle();
             }
 
-            UpdateTitle();
+            // Aucun traitement si le titre est masqué.
+            if (!titleObject.activeSelf)
+                return;
+
+            // Conserve la fluidité de l'arc-en-ciel.
+            if (cachedRarity == AchievementRarity.Ultimate)
+            {
+                titleText.color =
+                    TitleColorManager.GetColor(cachedRarity);
+            }
 
             Camera? camera = Camera.main;
 
@@ -115,38 +143,56 @@ namespace LethalLegends.Titles
 
             NetworkManager? manager = NetworkManager.Singleton;
 
-            if (manager == null || !manager.IsListening)
-            {
-                titleText.text = "";
-                titleText.gameObject.SetActive(false);
-                return;
-            }
-
             string title =
-                TitleNetworkManager.GetPlayerTitle(
-                    player.actualClientId
-                );
+                manager != null && manager.IsListening
+                    ? TitleNetworkManager.GetPlayerTitle(
+                        player.actualClientId)
+                    : string.Empty;
 
             bool hasTitle = !string.IsNullOrEmpty(title);
 
-            titleText.gameObject.SetActive(hasTitle);
+            if (titleText.gameObject.activeSelf != hasTitle)
+            {
+                titleText.gameObject.SetActive(hasTitle);
+            }
 
             if (!hasTitle)
-                return;
-
-            AchievementDefinition? achievement =
-                AchievementManager.GetAll()
-                    .FirstOrDefault(a => a.Title == title);
-
-            AchievementRarity rarity =
-                achievement?.Rarity ?? AchievementRarity.Easy;
-
-            if (rarity == AchievementRarity.Ultimate)
             {
-                // Changement des symboles 10 fois par seconde.
+                cachedTitle = string.Empty;
+                lastUltimateFrame = -1;
+                return;
+            }
+
+            // Recherche uniquement lorsque le titre change.
+            if (cachedTitle != title)
+            {
+                cachedTitle = title;
+
+                AchievementDefinition? achievement =
+                    AchievementManager.GetAll()
+                        .FirstOrDefault(a => a.Title == title);
+
+                cachedRarity =
+                    achievement?.Rarity ?? AchievementRarity.Easy;
+
+                titleText.text = title;
+
+                titleText.color =
+                    TitleColorManager.GetColor(cachedRarity);
+
+                lastUltimateFrame = -1;
+            }
+
+            // Animation des symboles Ultimate.
+            if (cachedRarity == AchievementRarity.Ultimate)
+            {
                 int frame = Mathf.FloorToInt(
-                    Time.unscaledTime * 10f
-                );
+                    Time.unscaledTime * 10f);
+
+                if (frame == lastUltimateFrame)
+                    return;
+
+                lastUltimateFrame = frame;
 
                 int leftIndex =
                     frame % UltimateSymbols.Length;
@@ -154,19 +200,11 @@ namespace LethalLegends.Titles
                 int rightIndex =
                     (frame * 3 + 2) % UltimateSymbols.Length;
 
-                string left = UltimateSymbols[leftIndex];
-                string right = UltimateSymbols[rightIndex];
-
                 titleText.text =
-                    $"{left} {title} {right}";
+                    $"{UltimateSymbols[leftIndex]} " +
+                    $"{cachedTitle} " +
+                    $"{UltimateSymbols[rightIndex]}";
             }
-            else
-            {
-                titleText.text = title;
-            }
-
-            titleText.color =
-                TitleColorManager.GetColor(rarity);
         }
 
         private void OnDestroy()
