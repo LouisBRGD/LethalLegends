@@ -10,7 +10,7 @@ namespace LethalLegends.Achievements.Catalog
             yield return new AchievementDefinition(
                 "death_ramasseur_de_savonnette",
                 "Ramasseur de savonnette",
-                "Mourir par un Backwater Gunkfish",
+                "Glisser sur un Backwater Gunkfish",
                 "Ramasseur de savonnette",
                 AchievementVisibility.Classic,
                 "",

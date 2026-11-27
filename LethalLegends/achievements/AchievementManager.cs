@@ -21,6 +21,11 @@ namespace LethalLegends.Achievements
                 Register(achievement);
             }
 
+            foreach (var achievement in KillAchievements.GetAll())
+            {
+                Register(achievement);
+            }
+
             UnlockedAchievements.Clear();
 
             foreach (string achievementId in AchievementStorage.Load())

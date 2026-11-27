@@ -8,6 +8,7 @@ namespace LethalLegends.Persistence
     public static class AchievementStorage
     {
         private static ConfigFile? configFile;
+        private static bool isDirty;
         private static ConfigEntry<string>? savedAchievements;
 
         // ============================================================
@@ -17,6 +18,7 @@ namespace LethalLegends.Persistence
         public static void Initialize(ConfigFile config)
         {
             configFile = config;
+            configFile.SaveOnConfigSet = false;
 
             savedAchievements = config.Bind(
                 "Achievements",
@@ -24,6 +26,9 @@ namespace LethalLegends.Persistence
                 "",
                 "Liste des succès débloqués par le joueur."
             );
+
+            configFile.SettingChanged += (_, _) => SaveProgress();
+            isDirty = true;
         }
 
         // ============================================================
@@ -80,12 +85,24 @@ namespace LethalLegends.Persistence
 
         public static void SaveProgress()
         {
-            if (configFile == null)
-                throw new InvalidOperationException(
-                    "AchievementStorage n'est pas initialisé."
-                );
+            isDirty = true;
+        }
 
-            configFile.Save();
+        public static void Flush()
+        {
+            if (configFile == null || !isDirty)
+                return;
+
+            try
+            {
+                configFile.Save();
+                isDirty = false;
+            }
+            catch (Exception exception)
+            {
+                LethalLegendsPlugin.Log.LogError(
+                    $"Failed to save achievement progress: {exception}");
+            }
         }
     }
 }

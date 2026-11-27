@@ -435,26 +435,37 @@ namespace LethalLegends.UI
                 cardTitleStyle!
             );
 
-            // Unlock status
-            Color previousStatusColor =
-                cardStatusStyle!.normal.textColor;
+            // ============================================================
+            // ACHIEVEMENT PROGRESS / UNLOCK STATUS
+            // ============================================================
 
-            cardStatusStyle.normal.textColor =
-                unlocked ? Green : Muted;
+            if (!unlocked && achievement.HasVisibleProgress)
+            {
+                DrawAchievementProgress(achievement, card, rarityColor);
+            }
+            else
+            {
+                // Unlock status
+                Color previousStatusColor =
+                    cardStatusStyle!.normal.textColor;
 
-            GUI.Label(
-                new Rect(
-                    card.x + 10f,
-                    card.y + 216f,
-                    card.width - 20f,
-                    20f
-                ),
-                unlocked ? "OBTENU" : "VERROUILLÉ",
-                cardStatusStyle
-            );
+                cardStatusStyle.normal.textColor =
+                    unlocked ? Green : Muted;
 
-            cardStatusStyle.normal.textColor =
-                previousStatusColor;
+                GUI.Label(
+                    new Rect(
+                        card.x + 10f,
+                        card.y + 216f,
+                        card.width - 20f,
+                        20f
+                    ),
+                    unlocked ? "OBTENU" : "VERROUILLÉ",
+                    cardStatusStyle
+                );
+
+                cardStatusStyle.normal.textColor =
+                    previousStatusColor;
+            }
 
             // ============================================================
             // RARITY LABEL
@@ -466,6 +477,42 @@ namespace LethalLegends.UI
                 rarityStyle
             );
         }
+        // ============================================================
+        // ACHIEVEMENT PROGRESS BAR
+        // ============================================================
+
+        private static void DrawAchievementProgress(
+            AchievementDefinition achievement,
+            Rect card,
+            Color rarityColor)
+        {
+            long target = achievement.ProgressTarget;
+            long current = Math.Max(0L, Math.Min(target,
+                AchievementProgressManager.GetCounter(achievement.ProgressKey)));
+
+            float progress = (float)((double)current / target);
+            string counter = $"{current} / {target}";
+            float counterWidth = cardStatusStyle!.CalcSize(new GUIContent(counter)).x + 8f;
+
+            Rect bar = new Rect(card.x + 14f, card.y + 222f,
+                Mathf.Max(0f, card.width - 34f - counterWidth), 8f);
+
+            CartoonUI.DrawRoundedRect(bar, ButtonBackground, 4);
+
+            if (progress > 0f && bar.width > 0f)
+            {
+                CartoonUI.DrawRoundedRect(
+                    new Rect(bar.x, bar.y, bar.width * progress, bar.height),
+                    rarityColor, 4);
+            }
+
+            Color previousColor = cardStatusStyle.normal.textColor;
+            cardStatusStyle.normal.textColor = Color.white;
+            GUI.Label(new Rect(card.xMax - 14f - counterWidth,
+                card.y + 216f, counterWidth, 20f), counter, cardStatusStyle);
+            cardStatusStyle.normal.textColor = previousColor;
+        }
+
         private static void DrawTitles(Rect area)
         {
             CartoonUI.DrawRoundedRect(new Rect(area.x, area.y, area.width, 116f), Sidebar, 18);

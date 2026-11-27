@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Logging;
@@ -24,7 +23,39 @@ namespace LethalLegends
         internal static ManualLogSource Log = null!;
 
         private LethalLegendsKeybinds? keybinds;
+        private const float TitleScanInterval = 1f;
+        private float nextTitleScanTime;
+        private const float SaveInterval = 10f;
+        private float nextSaveTime;
         private bool achievementsMenuOpen = false;
+
+        // ============================================================
+        // GAMEPLAY INPUT STATE
+        // ============================================================
+
+        private readonly List<InputAction> disabledGameplayActions = new();
+
+        private PlayerControllerB? menuPlayer;
+        private bool previousDisableLookInput;
+
+        private static readonly string[] GameplayActions =
+        {
+            "Move",
+            "Sprint",
+            "Jump",
+            "Crouch",
+            "Interact",
+            "ActivateItem",
+            "ItemSecondaryUse",
+            "ItemTertiaryUse",
+            "Discard",
+            "SwitchItem",
+            "InspectItem",
+            "Emote1",
+            "Emote2",
+            "UseUtilitySlot",
+            "OpenMenu"
+        };
 
         // Affichages des titres des joueurs du lobby
         private readonly Dictionary<ulong, PlayerTitleDisplay>
@@ -47,10 +78,9 @@ namespace LethalLegends
             // Chargement des icônes
             AchievementIcons.Initialize(BepInEx.Paths.PluginPath);
 
-            // sons
+            // Chargement des sons
             AchievementSounds.Initialize(Config);
 
-            // Patches Harmony
             // Safe Harmony patch loading
             Harmony harmony = new Harmony("com.lethallegends.mod");
             SafePatchLoader.ApplyAll(harmony);
@@ -70,15 +100,27 @@ namespace LethalLegends
 
         private void Update()
         {
+            if (Time.unscaledTime >= nextSaveTime)
+            {
+                nextSaveTime = Time.unscaledTime + SaveInterval;
+                AchievementStorage.Flush();
+            }
             NetworkManager? manager = NetworkManager.Singleton;
 
             if (manager == null || !manager.IsListening)
             {
+                if (achievementsMenuOpen)
+                {
+                    CloseAchievementsMenu();
+                }
+
                 if (activeNetworkManager != null)
                 {
                     TitleNetworkSync.Shutdown();
                     activeNetworkManager = null;
                     playerTitleDisplays.Clear();
+                    nextTitleScanTime = 0f;
+                    AchievementStorage.Flush();
                 }
 
                 return;
@@ -98,6 +140,10 @@ namespace LethalLegends
                     TitleNetworkSync.SendLocalTitle();
                 }
             }
+            if (Time.unscaledTime < nextTitleScanTime)
+                return;
+
+            nextTitleScanTime = Time.unscaledTime + TitleScanInterval;
 
             // Attend que les personnages soient disponibles
             if (StartOfRound.Instance == null ||
@@ -114,7 +160,8 @@ namespace LethalLegends
                     continue;
 
                 ulong playerId = player.actualClientId;
-                // Ignore les emplacements sans joueur connecté.
+
+                // Ignore les emplacements sans joueur connecté
                 if (!player.isPlayerControlled)
                     continue;
 
@@ -151,7 +198,10 @@ namespace LethalLegends
             }
         }
 
-        // Raccourci de test des succès
+        // ============================================================
+        // DEBUG ACHIEVEMENTS
+        // ============================================================
+
         private void OnOpenAchievements(
             InputAction.CallbackContext context)
         {
@@ -185,6 +235,53 @@ namespace LethalLegends
                     "Chair à canon"
                 )
             );
+        }
+
+        // ============================================================
+        // GAMEPLAY INPUT LOCK
+        // ============================================================
+
+        private void LockGameplayInput()
+        {
+            disabledGameplayActions.Clear();
+
+            menuPlayer =
+                GameNetworkManager.Instance?.localPlayerController;
+
+            if (menuPlayer != null)
+            {
+                previousDisableLookInput = menuPlayer.disableLookInput;
+                menuPlayer.disableLookInput = true;
+            }
+
+            foreach (string actionName in GameplayActions)
+            {
+                InputAction? action =
+                    InputSystem.actions?.FindAction(actionName);
+
+                if (action == null || !action.enabled)
+                    continue;
+
+                action.Disable();
+                disabledGameplayActions.Add(action);
+            }
+        }
+
+        private void UnlockGameplayInput()
+        {
+            foreach (InputAction action in disabledGameplayActions)
+            {
+                action.Enable();
+            }
+
+            disabledGameplayActions.Clear();
+
+            if (menuPlayer != null)
+            {
+                menuPlayer.disableLookInput = previousDisableLookInput;
+            }
+
+            menuPlayer = null;
         }
 
         // ============================================================
@@ -238,10 +335,18 @@ namespace LethalLegends
 
             achievementsMenuOpen = true;
 
+            LockGameplayInput();
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
             Log.LogInfo("Menu des succès ouvert.");
         }
 
-        // Gestion du curseur et de la caméra
+        // ============================================================
+        // MENU INPUT AND CURSOR MANAGEMENT
+        // ============================================================
+
         private void LateUpdate()
         {
             DeathResolver.Tick();
@@ -249,35 +354,27 @@ namespace LethalLegends
             if (!achievementsMenuOpen)
                 return;
 
+            if (menuPlayer == null ||
+                menuPlayer != GameNetworkManager.Instance?.localPlayerController)
+            {
+                CloseAchievementsMenu();
+                return;
+            }
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            if (GameNetworkManager.Instance == null)
-                return;
-
-            PlayerControllerB player =
-                GameNetworkManager.Instance.localPlayerController;
-
-            if (player != null)
-            {
-                player.disableLookInput = true;
-            }
+            menuPlayer.disableLookInput = true;
         }
 
         private void CloseAchievementsMenu()
         {
+            if (!achievementsMenuOpen)
+                return;
+
             achievementsMenuOpen = false;
 
-            if (GameNetworkManager.Instance != null)
-            {
-                PlayerControllerB player =
-                    GameNetworkManager.Instance.localPlayerController;
-
-                if (player != null)
-                {
-                    player.disableLookInput = false;
-                }
-            }
+            UnlockGameplayInput();
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -285,7 +382,10 @@ namespace LethalLegends
             Log.LogInfo("Menu des succès fermé.");
         }
 
-        // Interface graphique
+        // ============================================================
+        // GUI
+        // ============================================================
+
         private void OnGUI()
         {
             AchievementNotification.Draw();
@@ -296,9 +396,19 @@ namespace LethalLegends
             }
         }
 
+        // ============================================================
+        // CLEANUP
+        // ============================================================
+
         private void OnDestroy()
         {
+            if (achievementsMenuOpen)
+            {
+                CloseAchievementsMenu();
+            }
+
             DeathResolver.ResolvePendingDeath();
+            AchievementStorage.Flush();
 
             if (keybinds != null)
             {
@@ -317,6 +427,12 @@ namespace LethalLegends
 
             // Nettoyage des références d'affichage
             playerTitleDisplays.Clear();
+            nextTitleScanTime = 0f;
+        }
+
+        private void OnApplicationQuit()
+        {
+            AchievementStorage.Flush();
         }
     }
 }

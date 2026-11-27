@@ -1,4 +1,3 @@
-
 namespace LethalLegends.Achievements
 {
     public class AchievementDefinition
@@ -11,11 +10,20 @@ namespace LethalLegends.Achievements
         public AchievementVisibility Visibility { get; }
         public string Hint { get; }
 
-        // Rarete du succes et couleur du titre
         public AchievementRarity Rarity { get; }
-
-        // Categorie du succes
         public AchievementCategory Category { get; }
+
+        // ============================================================
+        // ACHIEVEMENT PROGRESSION
+        // ============================================================
+
+        public string ProgressKey { get; }
+        public long ProgressTarget { get; }
+
+        public bool HasVisibleProgress =>
+            Visibility == AchievementVisibility.Classic &&
+            !string.IsNullOrWhiteSpace(ProgressKey) &&
+            ProgressTarget > 1;
 
         public AchievementDefinition(
             string id,
@@ -28,7 +36,9 @@ namespace LethalLegends.Achievements
             AchievementRarity rarity =
                 AchievementRarity.Easy,
             AchievementCategory category =
-                AchievementCategory.FunSecrets)
+                AchievementCategory.FunSecrets,
+            string progressKey = "",
+            long progressTarget = 0)
         {
             Id = id;
             Name = name;
@@ -38,6 +48,9 @@ namespace LethalLegends.Achievements
             Hint = hint;
             Rarity = rarity;
             Category = category;
+
+            ProgressKey = progressKey;
+            ProgressTarget = progressTarget;
         }
     }
 }
