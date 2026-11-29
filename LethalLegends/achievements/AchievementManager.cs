@@ -30,6 +30,11 @@ namespace LethalLegends.Achievements
             {
                 Register(achievement);
             }
+
+            foreach (var achievement in ScrapEconomyAchievements.GetAll())
+            {
+                Register(achievement);
+            }
             AchievementProgressManager.SetCounter(
                 ProgressKeys.UniqueMoonsVisitedCount,
                 AchievementProgressManager.GetCollectionCount(

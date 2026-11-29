@@ -51,6 +51,8 @@ namespace LethalLegends.Patches
                 return;
 
             ExplorationEquipmentTracker.RecordScrapPickup();
+            ScrapPickupTracker.RecordPickup(__instance);
+            ScrapInventoryTracker.CheckInventory(player);
         }
     }
 

@@ -52,20 +52,31 @@ namespace LethalLegends.Patches
     {
         private static void Prefix(
             TimeOfDay __instance,
-            out int __state)
+            out (int completed, int quota, int fulfilled) __state)
         {
-            __state = __instance.timesFulfilledQuota;
+            __state = (
+                __instance.timesFulfilledQuota,
+                __instance.profitQuota,
+                __instance.quotaFulfilled
+            );
         }
 
         private static void Postfix(
             TimeOfDay __instance,
-            int __state)
+            (int completed, int quota, int fulfilled) __state)
         {
             if (!__instance.IsServer ||
-                __instance.timesFulfilledQuota <= __state)
+                __instance.timesFulfilledQuota <= __state.completed)
                 return;
 
             ExplorationCollectionTracker.RecordCompletedQuota();
+            ScrapQuotaTracker.RecordCompletedQuota();
+            ScrapQuotaTracker.CheckQuotaTarget(__instance.profitQuota);
+
+            ScrapQuotaTracker.CheckExactQuota(
+                __state.quota,
+                __state.fulfilled
+            );
         }
     }
 
@@ -74,20 +85,32 @@ namespace LethalLegends.Patches
     {
         private static void Prefix(
             TimeOfDay __instance,
-            out int __state)
+            out (int completed, int quota, int fulfilled) __state)
         {
-            __state = __instance.timesFulfilledQuota;
+            __state = (
+                __instance.timesFulfilledQuota,
+                __instance.profitQuota,
+                __instance.quotaFulfilled
+            );
         }
 
         private static void Postfix(
             TimeOfDay __instance,
-            int __state)
+            (int completed, int quota, int fulfilled) __state)
         {
+            ScrapWealthTracker.CheckCurrentCredits();
             if (__instance.IsServer ||
-                __instance.timesFulfilledQuota <= __state)
+                __instance.timesFulfilledQuota <= __state.completed)
                 return;
 
             ExplorationCollectionTracker.RecordCompletedQuota();
+            ScrapQuotaTracker.RecordCompletedQuota();
+            ScrapQuotaTracker.CheckQuotaTarget(__instance.profitQuota);
+
+            ScrapQuotaTracker.CheckExactQuota(
+                __state.quota,
+                __state.fulfilled
+            );
         }
     }
 }

@@ -1,4 +1,3 @@
-
 namespace LethalLegends.Achievements
 {
     public static class ProgressKeys
@@ -23,6 +22,16 @@ namespace LethalLegends.Achievements
         public const string TotalKills = "kills.total";
         public const string UniqueEnemiesKilled = "kills.unique_enemies";
 
+        public static string KillsByEnemy(string enemyId)
+        {
+            return $"kills.by_enemy.{enemyId}";
+        }
+
+        public static string KillsByWeapon(string weaponId)
+        {
+            return $"kills.by_weapon.{weaponId}";
+        }
+
         // ============================================================
         // EXPLORATION
         // ============================================================
@@ -43,23 +52,27 @@ namespace LethalLegends.Achievements
         public const string RunScrapMoonsCount = "exploration.run_scrap_moons_count";
         public const string RunCompletedQuotas = "exploration.run_completed_quotas";
 
-        public static string KillsByEnemy(string enemyId)
-        {
-            return $"kills.by_enemy.{enemyId}";
-        }
-
-        public static string KillsByWeapon(string weaponId)
-        {
-            return $"kills.by_weapon.{weaponId}";
-        }
-
         // ============================================================
-        // SCRAP
+        // SCRAP & ECONOMY
         // ============================================================
+
+        public const string TotalScrapPickedUp = "scrap.total_picked_up";
+        public const string BestDailyScrapPickup = "scrap.best_daily_pickup";
 
         public const string TotalScrapDelivered = "scrap.total_delivered";
         public const string TotalScrapValue = "scrap.total_value";
         public const string BestRoundScrapValue = "scrap.best_round_value";
+        public const string ScrapValueWithoutDeath = "scrap.value_without_death";
+
+        public const string TotalCreditsSpent = "scrap.total_credits_spent";
+        public const string TotalScrapSold = "scrap.total_sold";
+
+        public const string TotalCompletedQuotas = "scrap.total_completed_quotas";
+        public const string QuotasWithoutDeath = "scrap.quotas_without_death";
+
+        public const string LifetimeScrapCollection = "scrap.lifetime_collection";
+        public const string LifetimeScrapTypesCount = "scrap.lifetime_types_count";
+        public const string RunScrapTypesCount = "scrap.run_types_count";
 
         // ============================================================
         // SURVIVAL
