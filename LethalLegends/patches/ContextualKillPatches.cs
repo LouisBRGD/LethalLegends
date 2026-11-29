@@ -11,8 +11,6 @@ namespace LethalLegends.Patches
         // ROUND RESET
         // ====================================================
 
-        [HarmonyPatch(typeof(StartOfRound),
-            "openingDoorsSequence")]
         [HarmonyPatch(typeof(StartOfRound), "openingDoorsSequence")]
         private static class RoundStartPatch
         {
@@ -29,8 +27,7 @@ namespace LethalLegends.Patches
         // DAMAGE STREAK RESET
         // ====================================================
 
-        [HarmonyPatch(typeof(PlayerControllerB),
-            "DamagePlayer")]
+        [HarmonyPatch(typeof(PlayerControllerB), "DamagePlayer")]
         private static class PlayerDamagePatch
         {
             private static void Prefix(
@@ -51,6 +48,7 @@ namespace LethalLegends.Patches
                 if (__instance.health < __state)
                 {
                     KillTracker.ResetDamageStreak();
+                    ExplorationFacilityTracker.RecordDamage();
                 }
             }
         }
@@ -59,27 +57,40 @@ namespace LethalLegends.Patches
         // DEATH STREAK RESET
         // ====================================================
 
-        [HarmonyPatch(typeof(PlayerControllerB),
-            "KillPlayer")]
+        [HarmonyPatch(typeof(PlayerControllerB), "KillPlayer")]
         private static class PlayerDeathPatch
         {
+            private static void Prefix(
+                PlayerControllerB __instance,
+                out bool __state)
+            {
+                __state = __instance.isPlayerDead;
+            }
+
             private static void Postfix(
-                PlayerControllerB __instance)
+                PlayerControllerB __instance,
+                bool __state)
             {
                 if (__instance != GameNetworkManager
                     .Instance?.localPlayerController)
                     return;
 
-                if (__instance.isPlayerDead)
+                if (!__state && __instance.isPlayerDead)
                 {
                     KillTracker.ResetDamageStreak();
+                    ExplorationRunTracker.RecordDeath();
+                    ExplorationFacilityTracker.ResetVisit();
+                    ExplorationDurationTracker.RecordDeath();
+                    ExplorationEquipmentTracker.RecordDeath();
+                    ExplorationScrapTracker.RecordDeath();
+                    ExplorationCollectionTracker.RecordDeath();
                 }
             }
         }
 
-        // ============================================================
+        // ====================================================
         // TEAMMATE DEATH ATTRIBUTION
-        // ============================================================
+        // ====================================================
 
         [HarmonyPatch(typeof(PlayerControllerB), "KillPlayerClientRpc")]
         private static class TeammateKilledByEnemyPatch
