@@ -6,16 +6,6 @@ namespace LethalLegends.Tracking
 {
     public static class ExplorationWeatherTracker
     {
-        private static readonly HashSet<string> PaidMoons =
-            new(StringComparer.OrdinalIgnoreCase)
-            {
-                "Rend",
-                "Dine",
-                "Titan",
-                "Artifice",
-                "Embrion"
-            };
-
         private static HashSet<string>? survivedPaidMoons;
 
         private static string? currentMoon;
@@ -35,12 +25,7 @@ namespace LethalLegends.Tracking
                 !level.planetHasTime)
                 return;
 
-            currentMoon = level.PlanetName
-                .Trim()
-                .TrimStart('0', '1', '2', '3', '4',
-                           '5', '6', '7', '8', '9')
-                .Trim();
-
+            currentMoon = MoonCatalog.Normalize(level.PlanetName);
             dayActive = true;
         }
 
@@ -140,8 +125,7 @@ namespace LethalLegends.Tracking
                     }
                 }
 
-                if (currentMoon != null &&
-                    PaidMoons.Contains(currentMoon))
+                if (currentMoon != null && MoonCatalog.IsPaid(currentMoon))
                 {
                     RecordPaidMoonSurvived(currentMoon);
                 }
@@ -186,15 +170,13 @@ namespace LethalLegends.Tracking
                 ProgressKeys.PaidMoonsSurvivedCount,
                 survivedPaidMoons.Count);
 
-            if (survivedPaidMoons.IsSupersetOf(PaidMoons))
+            if (MoonCatalog.ContainsAllPaid(survivedPaidMoons))
             {
-                AchievementManager.Unlock(
-                    "exploration_touriste_de_luxe");
+                AchievementManager.Unlock("exploration_touriste_de_luxe");
             }
 
             LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][WEATHER] " +
-                $"Paid moons survived={survivedPaidMoons.Count}/5");
+                $"[EXPLORATION][WEATHER] " + $"Paid moons survived={survivedPaidMoons.Count}/{MoonCatalog.PaidCount}");
         }
 
         public static void ResetDay()

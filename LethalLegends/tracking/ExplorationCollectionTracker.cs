@@ -1,30 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using LethalLegends.Achievements;
 
 namespace LethalLegends.Tracking
 {
     public static class ExplorationCollectionTracker
     {
-        private const string SaveKey =
-            "LethalLegends_ExplorationCollections";
-
-        private static readonly HashSet<string> VanillaMoons =
-            new(StringComparer.OrdinalIgnoreCase)
-            {
-                "Experimentation",
-                "Assurance",
-                "Vow",
-                "Offense",
-                "March",
-                "Adamance",
-                "Rend",
-                "Dine",
-                "Titan",
-                "Artifice",
-                "Embrion"
-            };
+        private const string SaveKey = "LethalLegends_ExplorationCollections";
 
         private static readonly HashSet<string> RunScrapMoons =
             new(StringComparer.OrdinalIgnoreCase);
@@ -37,6 +17,7 @@ namespace LethalLegends.Tracking
 
         private static string? activeSaveFile;
         private static bool sessionInitialized;
+        private static bool isDirty;
 
         private static int completedQuotas;
 
@@ -64,17 +45,30 @@ namespace LethalLegends.Tracking
                         activeSaveFile,
                         Array.Empty<string>());
 
-                    if (data.Length == 4)
+                    if (data.Length != 0)
                     {
+                        if (data.Length != 4 ||
+                            !int.TryParse(data[3], out completedQuotas) ||
+                            completedQuotas < 0)
+                        {
+                            throw new FormatException(
+                                "Invalid exploration collection save data.");
+                        }
+
                         LoadMoons(RunScrapMoons, data[0]);
                         LoadMoons(ScrapMoonsWithoutDeath, data[1]);
                         LoadMoons(RunVisitedMoons, data[2]);
-
-                        int.TryParse(data[3], out completedQuotas);
                     }
                 }
                 catch (Exception ex)
                 {
+                    RunScrapMoons.Clear();
+                    ScrapMoonsWithoutDeath.Clear();
+                    RunVisitedMoons.Clear();
+
+                    completedQuotas = 0;
+                    activeSaveFile = null;
+
                     LethalLegendsPlugin.Log.LogWarning(
                         $"[EXPLORATION][COLLECTION] Load failed: {ex}");
                 }
@@ -84,13 +78,11 @@ namespace LethalLegends.Tracking
             CheckAchievements();
         }
 
-        private static void LoadMoons(
-            HashSet<string> destination,
-            string value)
+        private static void LoadMoons(HashSet<string> destination, string value)
         {
             foreach (var moon in value.Split(','))
             {
-                if (VanillaMoons.Contains(moon))
+                if (MoonCatalog.IsVanilla(moon))
                     destination.Add(moon);
             }
         }
@@ -98,11 +90,17 @@ namespace LethalLegends.Tracking
         public static void RecordScrapMoon(string moon)
         {
             if (!sessionInitialized ||
-                !VanillaMoons.Contains(moon))
+                !MoonCatalog.IsVanilla(moon))
                 return;
 
-            RunScrapMoons.Add(moon);
-            ScrapMoonsWithoutDeath.Add(moon);
+            bool changed = RunScrapMoons.Add(moon);
+
+            changed |= ScrapMoonsWithoutDeath.Add(moon);
+
+            if (!changed)
+                return;
+
+            isDirty = true;
 
             UpdateProgress();
             CheckAchievements();
@@ -111,30 +109,35 @@ namespace LethalLegends.Tracking
         public static void RecordVisitedMoon(string moon)
         {
             if (!sessionInitialized ||
-                !VanillaMoons.Contains(moon))
+                !MoonCatalog.IsVanilla(moon))
                 return;
 
-            RunVisitedMoons.Add(moon);
+            if (RunVisitedMoons.Add(moon))
+                isDirty = true;
         }
 
         public static void RecordDeath()
         {
-            if (!sessionInitialized)
+            if (!sessionInitialized ||
+                ScrapMoonsWithoutDeath.Count == 0)
                 return;
 
             ScrapMoonsWithoutDeath.Clear();
+
+            isDirty = true;
 
             AchievementProgressManager.ResetCounter(
                 ProgressKeys.ScrapMoonsWithoutDeath);
         }
 
-        public static void RecordCompletedQuota(int fulfilledQuota)
+        public static void RecordCompletedQuota()
         {
-            if (!sessionInitialized ||
-                fulfilledQuota <= completedQuotas)
+            if (!sessionInitialized)
                 return;
 
-            completedQuotas = fulfilledQuota;
+            completedQuotas++;
+
+            isDirty = true;
 
             UpdateProgress();
             CheckAchievements();
@@ -167,7 +170,7 @@ namespace LethalLegends.Tracking
                 AchievementManager.Unlock(
                     "exploration_lara_croft");
 
-            if (RunScrapMoons.IsSupersetOf(VanillaMoons))
+            if (MoonCatalog.ContainsAll(RunScrapMoons))
                 AchievementManager.Unlock(
                     "exploration_galactic_collector");
 
@@ -189,7 +192,8 @@ namespace LethalLegends.Tracking
 
         private static void SaveRun()
         {
-            if (!sessionInitialized ||
+            if (!isDirty ||
+                !sessionInitialized ||
                 string.IsNullOrWhiteSpace(activeSaveFile))
                 return;
 
@@ -208,12 +212,17 @@ namespace LethalLegends.Tracking
                     SaveKey,
                     new[]
                     {
-                        string.Join(",", RunScrapMoons),
-                        string.Join(",", ScrapMoonsWithoutDeath),
-                        string.Join(",", RunVisitedMoons),
-                        completedQuotas.ToString()
+                string.Join(",", RunScrapMoons),
+                string.Join(",", ScrapMoonsWithoutDeath),
+                string.Join(",", RunVisitedMoons),
+                completedQuotas.ToString()
                     },
                     activeSaveFile);
+
+                isDirty = false;
+
+                LethalLegendsPlugin.Log.LogDebug(
+                    "[EXPLORATION][COLLECTION] Saved");
             }
             catch (Exception ex)
             {
@@ -224,6 +233,11 @@ namespace LethalLegends.Tracking
 
         public static void ResetRun()
         {
+            if (!sessionInitialized)
+                return;
+
+            isDirty = true;
+
             RunScrapMoons.Clear();
             ScrapMoonsWithoutDeath.Clear();
             RunVisitedMoons.Clear();
@@ -242,6 +256,7 @@ namespace LethalLegends.Tracking
 
         private static void Clear()
         {
+            isDirty = false;
             RunScrapMoons.Clear();
             ScrapMoonsWithoutDeath.Clear();
             RunVisitedMoons.Clear();

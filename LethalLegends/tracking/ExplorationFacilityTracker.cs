@@ -141,6 +141,9 @@ namespace LethalLegends.Tracking
         {
             entryEntranceId = null;
             tookDamageInside = false;
+
+            ExplorationDurationTracker.ResetFacilityVisit();
+            ExplorationEquipmentTracker.ResetFacilityVisit();
         }
     }
 }

@@ -77,6 +77,7 @@ namespace LethalLegends.Patches
 
                 if (!__state && __instance.isPlayerDead)
                 {
+                    ExplorationShipExitPatch.Reset();
                     KillTracker.ResetDamageStreak();
                     ExplorationRunTracker.RecordDeath();
                     ExplorationFacilityTracker.ResetVisit();

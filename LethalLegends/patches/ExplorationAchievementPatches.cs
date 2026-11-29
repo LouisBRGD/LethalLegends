@@ -28,12 +28,7 @@ namespace LethalLegends.Patches
                     TimeOfDay.Instance.currentLevelWeather);
             }
 
-            if (!player.isInElevator)
-            {
-                ExplorationWeatherTracker.RecordShipExit();
-                ExplorationEquipmentTracker.RecordShipPosition(false);
-                ExplorationDurationTracker.RecordShipPosition(false);
-            }
+            ExplorationShipExitPatch.RecordPosition(player.isInElevator);
         }
     }
 
@@ -43,6 +38,7 @@ namespace LethalLegends.Patches
     {
         private static void Postfix()
         {
+            ExplorationShipExitPatch.Reset();
             ExplorationDurationTracker.ResetDay();
             ExplorationRunTracker.ResetRun();
             ExplorationEquipmentTracker.ResetDay();
@@ -57,6 +53,7 @@ namespace LethalLegends.Patches
     {
         private static void Postfix()
         {
+            ExplorationShipExitPatch.Reset();
             ExplorationDurationTracker.ResetDay();
             ExplorationRunTracker.InitializeSession();
             ExplorationEquipmentTracker.ResetDay();
@@ -83,6 +80,7 @@ namespace LethalLegends.Patches
     {
         private static void Postfix()
         {
+            ExplorationShipExitPatch.Reset();
             ExplorationFacilityTracker.ResetVisit();
             ExplorationDurationTracker.ResetDay();
             ExplorationRunTracker.EndSession();
@@ -98,6 +96,7 @@ namespace LethalLegends.Patches
     {
         private static void Prefix(StartOfRound __instance)
         {
+            ExplorationShipExitPatch.Reset();
             ExplorationFacilityTracker.ResetVisit();
             ExplorationWeatherTracker.BeginDay(__instance.currentLevel);
             ExplorationDurationTracker.BeginDay(__instance.currentLevel);
@@ -110,6 +109,29 @@ namespace LethalLegends.Patches
     [HarmonyPatch(typeof(PlayerControllerB), "UpdatePlayerPositionRpc")]
     internal static class ExplorationShipExitPatch
     {
+        private static bool? lastInElevator;
+
+        public static void Reset()
+        {
+            lastInElevator = null;
+        }
+
+        public static void RecordPosition(bool inElevator)
+        {
+            if (lastInElevator == inElevator)
+                return;
+
+            lastInElevator = inElevator;
+
+            if (!inElevator)
+            {
+                ExplorationWeatherTracker.RecordShipExit();
+            }
+
+            ExplorationDurationTracker.RecordShipPosition(inElevator);
+            ExplorationEquipmentTracker.RecordShipPosition(inElevator);
+        }
+
         private static void Prefix(
             PlayerControllerB __instance,
             bool inElevator)
@@ -129,13 +151,7 @@ namespace LethalLegends.Patches
                 round.shipIsLeaving)
                 return;
 
-            if (!inElevator)
-            {
-                ExplorationWeatherTracker.RecordShipExit();
-            }
-
-            ExplorationDurationTracker.RecordShipPosition(inElevator);
-            ExplorationEquipmentTracker.RecordShipPosition(inElevator);
+            RecordPosition(inElevator);
         }
     }
 
@@ -145,6 +161,7 @@ namespace LethalLegends.Patches
     {
         private static void Prefix()
         {
+            ExplorationShipExitPatch.Reset();
             ExplorationWeatherTracker.CaptureDayResult();
             ExplorationFacilityTracker.ResetVisit();
             ExplorationDurationTracker.ResetDay();

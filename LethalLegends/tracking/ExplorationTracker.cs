@@ -36,7 +36,7 @@ namespace LethalLegends.Tracking
             if (!level.spawnEnemiesAndScrap || !level.planetHasTime)
                 return;
 
-            string moonName = GetMoonName(level);
+            string moonName = MoonCatalog.Normalize(level.PlanetName);
 
             if (string.IsNullOrEmpty(moonName))
                 return;
@@ -60,29 +60,6 @@ namespace LethalLegends.Tracking
                 $"[EXPLORATION][LANDING] Moon={moonName} | " +
                 $"Total={totalLandings}"
             );
-        }
-
-        // ========================================================
-        // MOON IDENTIFICATION
-        // ========================================================
-
-        private static string GetMoonName(SelectableLevel level)
-        {
-            string name = level.PlanetName;
-
-            if (string.IsNullOrWhiteSpace(name))
-                return string.Empty;
-
-            name = name.Trim();
-
-            int index = 0;
-
-            while (index < name.Length && char.IsDigit(name[index]))
-            {
-                index++;
-            }
-
-            return name.Substring(index).Trim();
         }
 
         // ========================================================
@@ -131,11 +108,11 @@ namespace LethalLegends.Tracking
 
                 LethalLegendsPlugin.Log.LogDebug(
                     $"[EXPLORATION][MOONS] " +
-                    $"{visitedMoons.Count}/{MoonAchievements.Count}"
+                    $"{visitedMoons.Count}/{MoonCatalog.TotalCount}"
                 );
             }
 
-            if (visitedMoons.IsSupersetOf(MoonAchievements.Keys))
+            if (MoonCatalog.ContainsAll(visitedMoons))
             {
                 AchievementManager.Unlock(
                     "exploration_globe_trotter"

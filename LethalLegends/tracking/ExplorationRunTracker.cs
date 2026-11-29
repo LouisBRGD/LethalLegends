@@ -7,27 +7,6 @@ namespace LethalLegends.Tracking
 {
     public static class ExplorationRunTracker
     {
-        private static readonly HashSet<string> FreeMoons =
-            new(StringComparer.OrdinalIgnoreCase)
-            {
-                "Experimentation",
-                "Assurance",
-                "Vow",
-                "Offense",
-                "March",
-                "Adamance"
-            };
-
-        private static readonly HashSet<string> PaidMoons =
-            new(StringComparer.OrdinalIgnoreCase)
-            {
-                "Rend",
-                "Dine",
-                "Titan",
-                "Artifice",
-                "Embrion"
-            };
-
         private static readonly HashSet<string> RunMoons = new(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<string> RunFreeMoons = new(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<string> MoonsWithoutDeath = new(StringComparer.OrdinalIgnoreCase);
@@ -35,6 +14,7 @@ namespace LethalLegends.Tracking
         private const string MoonsWithoutDeathSaveKey = "LethalLegends_MoonsWithoutDeath";
         private static string? activeSaveFile;
         private static bool sessionInitialized;
+        private static bool isDirty;
         private const string EclipsedDaysSaveKey = "LethalLegends_EclipsedDaysWithoutDeath";
         private static long eclipsedDaysWithoutDeath;
 
@@ -42,8 +22,8 @@ namespace LethalLegends.Tracking
         {
             if (!sessionInitialized)
                 InitializeSession();
-            bool isFree = FreeMoons.Contains(moonName);
-            bool isPaid = PaidMoons.Contains(moonName);
+            bool isFree = MoonCatalog.IsFree(moonName);
+            bool isPaid = MoonCatalog.IsPaid(moonName);
 
             if (!isFree && !isPaid)
                 return;
@@ -64,6 +44,8 @@ namespace LethalLegends.Tracking
 
             if (!changed)
                 return;
+
+            isDirty = true;
 
             UpdateProgress();
 
@@ -144,8 +126,14 @@ namespace LethalLegends.Tracking
             if (!sessionInitialized)
                 return;
 
+            if (MoonsWithoutDeath.Count == 0 &&
+                eclipsedDaysWithoutDeath == 0)
+                return;
+
             MoonsWithoutDeath.Clear();
             eclipsedDaysWithoutDeath = 0;
+
+            isDirty = true;
 
             AchievementProgressManager.ResetCounter(
                 ProgressKeys.MoonsWithoutDeathCount);
@@ -162,22 +150,26 @@ namespace LethalLegends.Tracking
             if (!sessionInitialized)
                 return;
 
+            isDirty = true;
+
             RunMoons.Clear();
             RunFreeMoons.Clear();
             MoonsWithoutDeath.Clear();
+
             eclipsedDaysWithoutDeath = 0;
+
             ExplorationWeatherTracker.ResetDay();
 
             UpdateProgress();
             SaveRun();
 
             LethalLegendsPlugin.Log.LogDebug(
-                "[EXPLORATION][RUN] Run reset"
-            );
+                "[EXPLORATION][RUN] Run reset");
         }
 
         public static void InitializeSession()
         {
+            isDirty = false;
             RunMoons.Clear();
             RunFreeMoons.Clear();
             MoonsWithoutDeath.Clear();
@@ -224,7 +216,7 @@ namespace LethalLegends.Tracking
 
                     foreach (string moon in RunMoons)
                     {
-                        if (FreeMoons.Contains(moon))
+                        if (MoonCatalog.IsFree(moon))
                             RunFreeMoons.Add(moon);
                     }
                 }
@@ -234,6 +226,7 @@ namespace LethalLegends.Tracking
                     RunFreeMoons.Clear();
                     MoonsWithoutDeath.Clear();
                     eclipsedDaysWithoutDeath = 0;
+                    activeSaveFile = null;
 
                     LethalLegendsPlugin.Log.LogWarning(
                         $"[EXPLORATION][RUN] Load failed: {ex.Message}"
@@ -255,7 +248,9 @@ namespace LethalLegends.Tracking
 
         public static void SaveRun()
         {
-            if (!sessionInitialized || activeSaveFile == null)
+            if (!isDirty ||
+                !sessionInitialized ||
+                activeSaveFile == null)
                 return;
 
             var round = StartOfRound.Instance;
@@ -272,37 +267,35 @@ namespace LethalLegends.Tracking
                 ES3.Save(
                     RunMoonsSaveKey,
                     RunMoons.ToArray(),
-                    activeSaveFile
-                );
+                    activeSaveFile);
 
                 ES3.Save(
                     MoonsWithoutDeathSaveKey,
                     MoonsWithoutDeath.ToArray(),
-                    activeSaveFile
-                );
+                    activeSaveFile);
 
                 ES3.Save(
                     EclipsedDaysSaveKey,
                     eclipsedDaysWithoutDeath,
-                    activeSaveFile
-                );
+                    activeSaveFile);
+
+                isDirty = false;
 
                 LethalLegendsPlugin.Log.LogDebug(
                     $"[EXPLORATION][RUN] Saved | " +
                     $"Moons={RunMoons.Count} | " +
-                    $"WithoutDeath={MoonsWithoutDeath.Count}"
-                );
+                    $"WithoutDeath={MoonsWithoutDeath.Count}");
             }
             catch (Exception ex)
             {
                 LethalLegendsPlugin.Log.LogWarning(
-                    $"[EXPLORATION][RUN] Save failed: {ex.Message}"
-                );
+                    $"[EXPLORATION][RUN] Save failed: {ex.Message}");
             }
         }
 
         public static void EndSession()
         {
+            isDirty = false;
             sessionInitialized = false;
             activeSaveFile = null;
 
@@ -344,6 +337,7 @@ namespace LethalLegends.Tracking
                 return;
 
             eclipsedDaysWithoutDeath++;
+            isDirty = true;
 
             AchievementProgressManager.SetCounter(
                 ProgressKeys.EclipsedDaysWithoutDeath,

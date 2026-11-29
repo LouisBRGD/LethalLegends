@@ -27,11 +27,7 @@ namespace LethalLegends.Tracking
                 !level.planetHasTime)
                 return;
 
-            currentMoon = level.PlanetName
-                .Trim()
-                .TrimStart('0', '1', '2', '3', '4',
-                           '5', '6', '7', '8', '9')
-                .Trim();
+            currentMoon = MoonCatalog.Normalize(level.PlanetName);
 
             dayActive = true;
         }

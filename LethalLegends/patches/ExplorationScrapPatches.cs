@@ -65,8 +65,7 @@ namespace LethalLegends.Patches
                 __instance.timesFulfilledQuota <= __state)
                 return;
 
-            ExplorationCollectionTracker.RecordCompletedQuota(
-                __instance.timesFulfilledQuota);
+            ExplorationCollectionTracker.RecordCompletedQuota();
         }
     }
 
@@ -88,8 +87,7 @@ namespace LethalLegends.Patches
                 __instance.timesFulfilledQuota <= __state)
                 return;
 
-            ExplorationCollectionTracker.RecordCompletedQuota(
-                __instance.timesFulfilledQuota);
+            ExplorationCollectionTracker.RecordCompletedQuota();
         }
     }
 }
