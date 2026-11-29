@@ -26,6 +26,23 @@ namespace LethalLegends.Achievements
                 Register(achievement);
             }
 
+            foreach (var achievement in ExplorationAchievements.GetAll())
+            {
+                Register(achievement);
+            }
+            AchievementProgressManager.SetCounter(
+                ProgressKeys.UniqueMoonsVisitedCount,
+                AchievementProgressManager.GetCollectionCount(
+                    ProgressKeys.UniqueMoonsVisited
+                )
+            );
+            AchievementProgressManager.SetCounter(
+                ProgressKeys.PaidMoonsSurvivedCount,
+                AchievementProgressManager.GetCollectionCount(
+                    ProgressKeys.PaidMoonsSurvived
+                )
+            );
+
             UnlockedAchievements.Clear();
 
             foreach (string achievementId in AchievementStorage.Load())
