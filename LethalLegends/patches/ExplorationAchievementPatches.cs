@@ -44,6 +44,10 @@ namespace LethalLegends.Patches
             ExplorationEquipmentTracker.ResetDay();
             ExplorationScrapTracker.ResetDay();
             ExplorationCollectionTracker.ResetRun();
+            ScrapPickupTracker.ResetDay();
+            ScrapSaleTracker.Reset();
+            ScrapQuotaTracker.ResetRun();
+            ScrapCollectionTracker.ResetRun();
         }
     }
 
@@ -59,6 +63,11 @@ namespace LethalLegends.Patches
             ExplorationEquipmentTracker.ResetDay();
             ExplorationScrapTracker.ResetDay();
             ExplorationCollectionTracker.InitializeSession();
+            ScrapPickupTracker.ResetDay();
+            ScrapSaleTracker.Reset();
+            ScrapCollectionTracker.InitializeSession();
+            ScrapQuotaTracker.InitializeSession();
+            ScrapWealthTracker.CheckCurrentCredits();
         }
     }
 
@@ -71,6 +80,7 @@ namespace LethalLegends.Patches
             ExplorationRunTracker.CommitDay();
             ExplorationScrapTracker.CommitDay();
             ExplorationCollectionTracker.CommitDay();
+            ScrapCollectionTracker.CommitDay();
         }
     }
 
@@ -87,6 +97,10 @@ namespace LethalLegends.Patches
             ExplorationEquipmentTracker.ResetDay();
             ExplorationScrapTracker.ResetDay();
             ExplorationCollectionTracker.EndSession();
+            ScrapPickupTracker.ResetDay();
+            ScrapSaleTracker.Reset();
+            ScrapCollectionTracker.EndSession();
+            ScrapQuotaTracker.EndSession();
         }
     }
 
@@ -102,6 +116,8 @@ namespace LethalLegends.Patches
             ExplorationDurationTracker.BeginDay(__instance.currentLevel);
             ExplorationEquipmentTracker.BeginDay(__instance.currentLevel);
             ExplorationScrapTracker.BeginDay(__instance.currentLevel);
+            ScrapPickupTracker.BeginDay(__instance.currentLevel);
+            ScrapSaleTracker.Reset();
         }
     }
 
@@ -167,6 +183,9 @@ namespace LethalLegends.Patches
             ExplorationDurationTracker.ResetDay();
             ExplorationEquipmentTracker.ResetDay();
             ExplorationScrapTracker.CaptureDayResult();
+            ScrapPickupTracker.ResetDay();
+            ScrapInventoryTracker.CaptureDayResult();
+            ScrapShipStockTracker.CaptureDayResult();
         }
     }
 }

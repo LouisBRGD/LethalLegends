@@ -49,6 +49,7 @@ namespace LethalLegends.Patches
                 {
                     KillTracker.ResetDamageStreak();
                     ExplorationFacilityTracker.RecordDamage();
+                    ScrapDeliveryTracker.RecordDamage();
                 }
             }
         }
@@ -85,6 +86,8 @@ namespace LethalLegends.Patches
                     ExplorationEquipmentTracker.RecordDeath();
                     ExplorationScrapTracker.RecordDeath();
                     ExplorationCollectionTracker.RecordDeath();
+                    ScrapDeliveryTracker.RecordDeath();
+                    ScrapQuotaTracker.RecordDeath();
                 }
             }
         }

@@ -10,11 +10,10 @@ namespace LethalLegends.Tracking
             deliveredScrap = new();
 
         private static string? currentMoon;
-
         private static bool dayActive;
         private static bool diedDuringDay;
         private static bool dayEnded;
-
+        private static bool survivedDay;
         private static long deliveredValue;
         private static int deliveredCount;
 
@@ -42,6 +41,14 @@ namespace LethalLegends.Tracking
                 return;
 
             deliveredScrap[item.NetworkObjectId] = item;
+
+            var player = GameNetworkManager.Instance?
+                .localPlayerController;
+
+            if (player != null && !player.isPlayerDead)
+            {
+                ScrapDeliveryTracker.RecordDelivery(player.health);
+            }
         }
 
         public static void RecordRemoval(GrabbableObject item)
@@ -65,13 +72,13 @@ namespace LethalLegends.Tracking
 
             dayEnded = true;
 
-            var player = GameNetworkManager
-                .Instance?.localPlayerController;
+            var player = GameNetworkManager.Instance?
+                .localPlayerController;
 
-            if (player == null ||
-                player.isPlayerDead ||
-                diedDuringDay)
-                return;
+            survivedDay =
+                player != null &&
+                !player.isPlayerDead &&
+                !diedDuringDay;
 
             foreach (var item in deliveredScrap.Values)
             {
@@ -85,7 +92,9 @@ namespace LethalLegends.Tracking
             LethalLegendsPlugin.Log.LogDebug(
                 $"[EXPLORATION][SCRAP] Moon={currentMoon}" +
                 $" | Count={deliveredCount}" +
-                $" | Value={deliveredValue}");
+                $" | Value={deliveredValue}" +
+                $" | Survived={survivedDay}"
+            );
         }
 
         public static void CommitDay()
@@ -93,10 +102,18 @@ namespace LethalLegends.Tracking
             if (!dayActive || !dayEnded)
                 return;
 
-            if (deliveredCount > 0 && currentMoon != null)
+            ScrapDeliveryTracker.CommitDay(
+                deliveredValue,
+                survivedDay
+            );
+
+            if (survivedDay &&
+                deliveredCount > 0 &&
+                currentMoon != null)
             {
                 ExplorationCollectionTracker.RecordScrapMoon(
-                    currentMoon);
+                    currentMoon
+                );
 
                 if (deliveredValue >= 500)
                 {
@@ -106,7 +123,8 @@ namespace LethalLegends.Tracking
                         StringComparison.OrdinalIgnoreCase))
                     {
                         AchievementManager.Unlock(
-                            "exploration_ackerman");
+                            "exploration_ackerman"
+                        );
                     }
 
                     if (string.Equals(
@@ -115,7 +133,8 @@ namespace LethalLegends.Tracking
                         StringComparison.OrdinalIgnoreCase))
                     {
                         AchievementManager.Unlock(
-                            "exploration_rambo");
+                            "exploration_rambo"
+                        );
                     }
                 }
             }
@@ -128,13 +147,14 @@ namespace LethalLegends.Tracking
             deliveredScrap.Clear();
 
             currentMoon = null;
-
             dayActive = false;
             dayEnded = false;
             diedDuringDay = false;
-
             deliveredValue = 0;
             deliveredCount = 0;
+            survivedDay = false;
+
+            ScrapDeliveryTracker.ResetDay();
         }
     }
 }
