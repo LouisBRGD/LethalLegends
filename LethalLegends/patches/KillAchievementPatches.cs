@@ -52,6 +52,10 @@ namespace LethalLegends.Patches
                 int hitID,
                 out bool __state)
             {
+                FunStealthTracker.RecordAttack(
+                    __instance,
+                    playerWhoHit);
+
                 __state = KillResolver.BeginHit(
                     __instance,
                     playerWhoHit,
@@ -76,6 +80,25 @@ namespace LethalLegends.Patches
                 }
 
                 return __exception;
+            }
+        }
+
+        [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.HitEnemy), new Type[]
+                {
+                    typeof(int),
+                    typeof(PlayerControllerB),
+                    typeof(bool),
+                    typeof(int)
+                })]
+        private static class EnemyBaseStealthHitPatch
+        {
+            private static void Prefix(
+                EnemyAI __instance,
+                PlayerControllerB playerWhoHit)
+            {
+                FunStealthTracker.RecordAttack(
+                    __instance,
+                    playerWhoHit);
             }
         }
         // ============================================================

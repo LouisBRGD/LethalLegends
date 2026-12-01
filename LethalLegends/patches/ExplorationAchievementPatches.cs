@@ -48,6 +48,19 @@ namespace LethalLegends.Patches
             ScrapSaleTracker.Reset();
             ScrapQuotaTracker.ResetRun();
             ScrapCollectionTracker.ResetRun();
+            ScrapWealthTracker.CheckCurrentCredits();
+            FunTeleporterTracker.ResetPendingTeleport();
+            FunTeleportOperatorTracker.Reset();
+            FunInverseSurvivalTracker.ResetRun();
+            FunCompanyBellTracker.ResetVisit();
+            FunBoomboxTracker.Reset();
+            FunEmoteTracker.ResetDay();
+            FunStealthTracker.ResetDay();
+            FunFlashlightTracker.Reset();
+            FunMaskTracker.Reset();
+            FunMissclickTracker.Reset();
+            FunLadderTracker.ResetDay();
+            FunEquipmentTracker.ResetDay();
         }
     }
 
@@ -68,6 +81,18 @@ namespace LethalLegends.Patches
             ScrapCollectionTracker.InitializeSession();
             ScrapQuotaTracker.InitializeSession();
             ScrapWealthTracker.CheckCurrentCredits();
+            FunTeleporterTracker.ResetPendingTeleport();
+            FunTeleportOperatorTracker.Reset();
+            FunInverseSurvivalTracker.InitializeSession();
+            FunCompanyBellTracker.ResetVisit();
+            FunBoomboxTracker.Reset();
+            FunEmoteTracker.ResetDay();
+            FunStealthTracker.ResetDay();
+            FunFlashlightTracker.Reset();
+            FunMaskTracker.Reset();
+            FunMissclickTracker.Reset();
+            FunLadderTracker.ResetDay();
+            FunEquipmentTracker.ResetDay();
         }
     }
 
@@ -81,6 +106,7 @@ namespace LethalLegends.Patches
             ExplorationScrapTracker.CommitDay();
             ExplorationCollectionTracker.CommitDay();
             ScrapCollectionTracker.CommitDay();
+            FunInverseSurvivalTracker.CommitDay();
         }
     }
 
@@ -101,6 +127,19 @@ namespace LethalLegends.Patches
             ScrapSaleTracker.Reset();
             ScrapCollectionTracker.EndSession();
             ScrapQuotaTracker.EndSession();
+            ScrapWealthTracker.Reset();
+            FunTeleporterTracker.ResetPendingTeleport();
+            FunTeleportOperatorTracker.Reset();
+            FunInverseSurvivalTracker.EndSession();
+            FunCompanyBellTracker.ResetVisit();
+            FunBoomboxTracker.Reset();
+            FunEmoteTracker.ResetDay();
+            FunStealthTracker.ResetDay();
+            FunFlashlightTracker.Reset();
+            FunMaskTracker.Reset();
+            FunMissclickTracker.Reset();
+            FunLadderTracker.ResetDay();
+            FunEquipmentTracker.ResetDay();
         }
     }
 
@@ -118,6 +157,12 @@ namespace LethalLegends.Patches
             ExplorationScrapTracker.BeginDay(__instance.currentLevel);
             ScrapPickupTracker.BeginDay(__instance.currentLevel);
             ScrapSaleTracker.Reset();
+            FunInverseSurvivalTracker.BeginDay(__instance.currentLevel);
+            FunCompanyBellTracker.ResetVisit();
+            FunEmoteTracker.BeginDay(__instance.currentLevel);
+            FunStealthTracker.BeginDay(__instance);
+            FunLadderTracker.BeginDay(__instance.currentLevel);
+            FunEquipmentTracker.BeginDay(__instance.currentLevel);
         }
     }
 
@@ -186,6 +231,11 @@ namespace LethalLegends.Patches
             ScrapPickupTracker.ResetDay();
             ScrapInventoryTracker.CaptureDayResult();
             ScrapShipStockTracker.CaptureDayResult();
+            FunInverseSurvivalTracker.CaptureDayResult();
+            FunEmoteTracker.CaptureDayResult();
+            FunStealthTracker.CaptureDayResult();
+            FunLadderTracker.ResetDay();
+            FunEquipmentTracker.CaptureDayResult();
         }
     }
 }
