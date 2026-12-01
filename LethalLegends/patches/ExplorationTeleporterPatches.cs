@@ -30,6 +30,7 @@ namespace LethalLegends.Patches
             ExplorationFacilityTracker.ResetVisit();
 
             ExplorationShipExitPatch.RecordPosition(true);
+            FunTeleporterTracker.RecordNormalTeleport();
 
             LethalLegendsPlugin.Log.LogDebug(
                 "[EXPLORATION][TELEPORTER] Returned to ship");
@@ -53,19 +54,51 @@ namespace LethalLegends.Patches
             var player = players[playerObj];
 
             if (player == null ||
-                player != GameNetworkManager.Instance?.localPlayerController ||
                 player.isPlayerDead ||
                 !player.isPlayerControlled ||
                 !player.isInsideFactory ||
                 player.isInElevator)
                 return;
 
+            FunInverseSurvivalTracker.RecordTeleport(player);
+
+            if (player !=
+                GameNetworkManager.Instance?.localPlayerController)
+                return;
+
             ExplorationFacilityTracker.ResetVisit();
 
             ExplorationShipExitPatch.RecordPosition(false);
 
+            FunTeleporterTracker.RecordInverseTeleport();
+
             LethalLegendsPlugin.Log.LogDebug(
                 "[EXPLORATION][TELEPORTER] Inverse teleport completed");
+        }
+
+
+    }
+    [HarmonyPatch(
+    typeof(PlayerControllerB),
+    "DropAllHeldItemsAndSync")]
+    internal static class FunTeleportInventoryPatch
+    {
+        private static void Prefix(PlayerControllerB __instance)
+        {
+            if (__instance !=
+                GameNetworkManager.Instance?.localPlayerController)
+                return;
+
+            FunTeleporterTracker.ResetPendingTeleport();
+
+            if (__instance.isPlayerDead ||
+                !__instance.isPlayerControlled ||
+                __instance.shipTeleporterId != 1)
+                return;
+
+            FunTeleporterTracker.CaptureInventoryBeforeTeleport(
+                __instance
+            );
         }
     }
 }

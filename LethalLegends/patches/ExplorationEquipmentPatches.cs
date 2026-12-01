@@ -68,13 +68,13 @@ namespace LethalLegends.Patches
             bool buttonDown,
             bool __result)
         {
+            var player = GameNetworkManager
+                .Instance?.localPlayerController;
+
             if (!__result ||
                 !buttonDown ||
                 !__instance.IsOwner)
                 return;
-
-            var player = GameNetworkManager
-                .Instance?.localPlayerController;
 
             if (player == null ||
                 player.isPlayerDead ||
@@ -82,6 +82,7 @@ namespace LethalLegends.Patches
                 return;
 
             ExplorationEquipmentTracker.RecordEquipmentUse();
+            FunEquipmentTracker.RecordUse(player, __instance);
         }
     }
 }

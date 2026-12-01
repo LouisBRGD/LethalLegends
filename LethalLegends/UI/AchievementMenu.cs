@@ -405,22 +405,21 @@ namespace LethalLegends.UI
                     card.x + 10f,
                     card.y + 106f,
                     card.width - 20f,
-                    40f
+                    34f
                 ),
                 name,
                 cardNameStyle!
             );
 
             // Achievement description
-            GUI.Label(
+            DrawAdaptiveDescription(
                 new Rect(
                     card.x + 12f,
-                    card.y + 146f,
+                    card.y + 140f,
                     card.width - 24f,
-                    48f
+                    54f
                 ),
-                description,
-                cardDescriptionStyle!
+                description
             );
 
             // Associated title
@@ -476,6 +475,24 @@ namespace LethalLegends.UI
                 secret ? "???" : AchievementRarityUI.GetLabel(achievement.Rarity),
                 rarityStyle
             );
+        }
+        private static void DrawAdaptiveDescription(Rect rect, string description)
+        {
+            GUIStyle style = cardDescriptionStyle!;
+
+            int originalSize = style.fontSize;
+
+            GUIContent content = new GUIContent(description);
+
+            while (style.fontSize > 11 &&
+                   style.CalcHeight(content, rect.width) > rect.height)
+            {
+                style.fontSize--;
+            }
+
+            GUI.Label(rect, content, style);
+
+            style.fontSize = originalSize;
         }
         // ============================================================
         // ACHIEVEMENT PROGRESS BAR

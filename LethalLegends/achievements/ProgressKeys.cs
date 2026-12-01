@@ -79,5 +79,15 @@ namespace LethalLegends.Achievements
         // ============================================================
 
         public const string TotalRoundsSurvived = "survival.rounds";
+
+        // ============================================================
+        // FUN & SECRETS
+        // ============================================================
+
+        public const string TotalNormalTeleports = "fun.total_normal_teleports";
+        public const string TotalInverseTeleports = "fun.total_inverse_teleports";
+        public const string InverseTeleportSurvivalStreak = "fun.inverse_teleport_survival_streak";
+        public const string TotalCompanyBellRings = "fun.total_company_bell_rings";
+        public const string TotalNoiseMakerUses = "fun.total_noise_maker_uses";
     }
 }

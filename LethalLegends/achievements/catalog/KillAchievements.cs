@@ -772,15 +772,15 @@ namespace LethalLegends.Achievements.Catalog
             );
 
             yield return new AchievementDefinition(
-    "kill_dernier_souffle",
-    "Dernier souffle",
-    "Tuer un monstre avec 20 PV ou moins.",
-    "Dernier souffle",
-    AchievementVisibility.Classic,
-    "",
-    AchievementRarity.Medium,
-    AchievementCategory.Kills
-);
+                "kill_dernier_souffle",
+                "Dernier souffle",
+                "Tuer un monstre avec 20 PV ou moins.",
+                "Dernier souffle",
+                AchievementVisibility.Classic,
+                "",
+                AchievementRarity.Medium,
+                AchievementCategory.Kills
+            );
 
             yield return new AchievementDefinition(
                 "kill_the_last_of_us",
@@ -849,15 +849,15 @@ namespace LethalLegends.Achievements.Catalog
             );
 
             yield return new AchievementDefinition(
-    "kill_bodyguard",
-    "BodyGuard",
-    "Tuer un monstre qui a blessé un allié.",
-    "BodyGuard",
-    AchievementVisibility.Classic,
-    "",
-    AchievementRarity.Easy,
-    AchievementCategory.Kills
-);
+                "kill_bodyguard",
+                "BodyGuard",
+                "Tuer un monstre qui a blessé un allié.",
+                "BodyGuard",
+                AchievementVisibility.Classic,
+                "",
+                AchievementRarity.Easy,
+                AchievementCategory.Kills
+            );
 
             yield return new AchievementDefinition(
                 "kill_vengeance",

@@ -88,6 +88,13 @@ namespace LethalLegends.Patches
                     ExplorationCollectionTracker.RecordDeath();
                     ScrapDeliveryTracker.RecordDeath();
                     ScrapQuotaTracker.RecordDeath();
+                    FunInverseSurvivalTracker.RecordDeath();
+                    FunCompanyBellTracker.RecordDeath();
+                    FunEmoteTracker.ResetDay();
+                    FunStealthTracker.ResetDay();
+                    FunFlashlightTracker.Reset();
+                    FunMaskTracker.Reset();
+                    FunMissclickTracker.Reset();
                 }
             }
         }
