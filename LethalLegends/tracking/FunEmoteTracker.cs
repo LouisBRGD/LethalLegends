@@ -86,14 +86,18 @@ namespace LethalLegends.Tracking
                 AchievementManager.IsUnlocked(
                     "fun_taunter_professionnel");
 
-            if (emoteDiffUnlocked && taunterUnlocked)
-                return;
+            bool legendaryPending =
+                LegendaryDayTracker.NeedsDance;
 
             int requiredTypes = taunterUnlocked
                 ? 1
                 : RequiredEnemyTypes;
 
-            if (DancedEnemyTypes.Count >= requiredTypes ||
+            bool funPending =
+                !(emoteDiffUnlocked && taunterUnlocked) &&
+                DancedEnemyTypes.Count < requiredTypes;
+
+            if ((!funPending && !legendaryPending) ||
                 RoundManager.Instance == null)
                 return;
 
@@ -106,20 +110,28 @@ namespace LethalLegends.Tracking
                     enemy.enemyType == null)
                     continue;
 
-                if (DancedEnemyTypes.Contains(enemy.enemyType))
-                    continue;
-
                 if ((enemy.transform.position - playerPosition)
                     .sqrMagnitude > DanceDistanceSquared)
                     continue;
 
-                DancedEnemyTypes.Add(enemy.enemyType);
+                if (legendaryPending)
+                {
+                    LegendaryDayTracker.RecordDance(enemy);
+                    legendaryPending = false;
+                }
 
-                if (DancedEnemyTypes.Count >= requiredTypes)
+                if (funPending)
+                {
+                    DancedEnemyTypes.Add(enemy.enemyType);
+
+                    funPending =
+                        DancedEnemyTypes.Count < requiredTypes;
+                }
+
+                if (!funPending && !legendaryPending)
                     break;
             }
         }
-
         public static void CaptureDayResult()
         {
             if (!dayActive)

@@ -28,6 +28,7 @@ namespace LethalLegends.Tracking
 
         private static void RecordEntry(int entranceId)
         {
+            LegendaryDayTracker.RecordFacilityEntry();
             ExplorationDurationTracker.RecordFacilityEntry();
             ExplorationEquipmentTracker.RecordFacilityEntry();
             entryEntranceId = entranceId;
@@ -74,6 +75,7 @@ namespace LethalLegends.Tracking
         {
             ExplorationDurationTracker.RecordFacilityExit();
             ExplorationEquipmentTracker.RecordFacilityExit();
+            LegendaryDayTracker.RecordFacilityExit();
 
             if (entryEntranceId.HasValue)
             {

@@ -72,6 +72,8 @@ namespace LethalLegends.Patches
 
             FunTeleporterTracker.RecordInverseTeleport();
 
+            LegendaryDayTracker.RecordInverseTeleport();
+
             LethalLegendsPlugin.Log.LogDebug(
                 "[EXPLORATION][TELEPORTER] Inverse teleport completed");
         }

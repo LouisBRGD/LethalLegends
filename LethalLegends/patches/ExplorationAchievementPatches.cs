@@ -61,6 +61,10 @@ namespace LethalLegends.Patches
             FunMissclickTracker.Reset();
             FunLadderTracker.ResetDay();
             FunEquipmentTracker.ResetDay();
+            FunTeamEmoteTracker.ResetDay();
+            LegendaryQuotaTracker.ResetRun();
+            LegendaryStreakTracker.ResetRun();
+            LegendaryDayTracker.ResetDay();
         }
     }
 
@@ -93,6 +97,10 @@ namespace LethalLegends.Patches
             FunMissclickTracker.Reset();
             FunLadderTracker.ResetDay();
             FunEquipmentTracker.ResetDay();
+            FunTeamEmoteTracker.ResetDay();
+            LegendaryQuotaTracker.InitializeSession();
+            LegendaryStreakTracker.InitializeSession();
+            LegendaryDayTracker.ResetDay();
         }
     }
 
@@ -140,6 +148,10 @@ namespace LethalLegends.Patches
             FunMissclickTracker.Reset();
             FunLadderTracker.ResetDay();
             FunEquipmentTracker.ResetDay();
+            FunTeamEmoteTracker.ResetDay();
+            LegendaryQuotaTracker.EndSession();
+            LegendaryStreakTracker.EndSession();
+            LegendaryDayTracker.ResetDay();
         }
     }
 
@@ -163,6 +175,9 @@ namespace LethalLegends.Patches
             FunStealthTracker.BeginDay(__instance);
             FunLadderTracker.BeginDay(__instance.currentLevel);
             FunEquipmentTracker.BeginDay(__instance.currentLevel);
+            FunTeamEmoteTracker.BeginDay(__instance.currentLevel);
+            LegendaryQuotaTracker.BeginDay(__instance.currentLevel);
+            LegendaryDayTracker.BeginDay(__instance.currentLevel);
         }
     }
 
@@ -228,6 +243,7 @@ namespace LethalLegends.Patches
             ExplorationDurationTracker.ResetDay();
             ExplorationEquipmentTracker.ResetDay();
             ExplorationScrapTracker.CaptureDayResult();
+            LegendaryDayTracker.CaptureDayResult();
             ScrapPickupTracker.ResetDay();
             ScrapInventoryTracker.CaptureDayResult();
             ScrapShipStockTracker.CaptureDayResult();
@@ -236,6 +252,7 @@ namespace LethalLegends.Patches
             FunStealthTracker.CaptureDayResult();
             FunLadderTracker.ResetDay();
             FunEquipmentTracker.CaptureDayResult();
+            FunTeamEmoteTracker.CaptureDayResult();
         }
     }
 }

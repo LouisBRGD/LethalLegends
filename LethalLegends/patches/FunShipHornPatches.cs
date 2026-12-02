@@ -1,5 +1,6 @@
 using HarmonyLib;
 using LethalLegends.Achievements;
+using LethalLegends.Tracking;
 
 namespace LethalLegends.Patches
 {
@@ -10,9 +11,7 @@ namespace LethalLegends.Patches
             bool ___hornBlaring,
             out bool __state)
         {
-            __state = !___hornBlaring &&
-                !AchievementManager.IsUnlocked(
-                    "fun_tut_tut_fdp");
+            __state = !___hornBlaring && (!AchievementManager.IsUnlocked("fun_tut_tut_fdp") || LegendaryDayTracker.NeedsHorn);
         }
 
         private static void Postfix(
@@ -33,7 +32,7 @@ namespace LethalLegends.Patches
                 !player.isPlayerControlled ||
                 !player.isInHangarShipRoom)
                 return;
-
+            LegendaryDayTracker.RecordHorn();
             AchievementManager.Unlock("fun_tut_tut_fdp");
         }
     }

@@ -70,7 +70,7 @@ namespace LethalLegends.Tracking
         {
             if (!sessionInitialized)
                 return;
-
+            LegendaryQuotaTracker.RecordCompletedQuota();
             long total = AchievementProgressManager.Increment(
                 ProgressKeys.TotalCompletedQuotas
             );

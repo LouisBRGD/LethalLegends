@@ -52,6 +52,10 @@ namespace LethalLegends.Patches
                 int hitID,
                 out bool __state)
             {
+                if (playerWhoHit != null && playerWhoHit == GameNetworkManager.Instance?.localPlayerController)
+                {
+                    LegendaryDayTracker.RecordWeaponUse();
+                }
                 FunStealthTracker.RecordAttack(
                     __instance,
                     playerWhoHit);
@@ -96,6 +100,10 @@ namespace LethalLegends.Patches
                 EnemyAI __instance,
                 PlayerControllerB playerWhoHit)
             {
+                if (playerWhoHit != null && playerWhoHit == GameNetworkManager.Instance?.localPlayerController)
+                {
+                    LegendaryDayTracker.RecordWeaponUse();
+                }
                 FunStealthTracker.RecordAttack(
                     __instance,
                     playerWhoHit);
@@ -122,7 +130,12 @@ namespace LethalLegends.Patches
                 {
                     attacker = __instance.playerHeldBy;
                 }
-
+                if (attacker != null &&
+                    attacker ==
+                    GameNetworkManager.Instance?.localPlayerController)
+                {
+                    LegendaryDayTracker.RecordWeaponUse();
+                }
                 __state = KillResolver.BeginWeaponContext(
                     attacker,
                     attacker != null

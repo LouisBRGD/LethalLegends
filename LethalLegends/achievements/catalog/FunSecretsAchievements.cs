@@ -305,6 +305,20 @@ namespace LethalLegends.Achievements.Catalog
                 "Faire revenir toute l'équipe vivante après une journée où chaque joueur a utilisé 5 équipements différents.",
                 AchievementRarity.Impossible
             );
+
+            yield return Create(
+                "fun_boite_de_nuit",
+                "Boîte de nuit",
+                "Faire danser toute l'équipe simultanément dans le vaisseau.",
+                AchievementRarity.Hard
+            );
+
+            yield return Create(
+                "fun_danse_de_la_mort",
+                "Danse de la mort",
+                "Faire danser toute l'équipe simultanément à l'extérieur durant une éclipse et revenir tous vivants au vaisseau.",
+                AchievementRarity.Impossible
+            );
         }
 
         private static AchievementDefinition Create(
