@@ -89,5 +89,8 @@ namespace LethalLegends.Achievements
         public const string InverseTeleportSurvivalStreak = "fun.inverse_teleport_survival_streak";
         public const string TotalCompanyBellRings = "fun.total_company_bell_rings";
         public const string TotalNoiseMakerUses = "fun.total_noise_maker_uses";
+        public const string LegendaryChosenOneStreak = "legendary.chosen_one_streak";
+        public const string LegendaryImmortalStreak = "legendary.immortal_streak";
+        public const string LegendaryPerfectRunStreak = "legendary.perfect_run_streak";
     }
 }

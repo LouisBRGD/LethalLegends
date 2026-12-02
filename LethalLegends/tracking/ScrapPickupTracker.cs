@@ -28,6 +28,8 @@ namespace LethalLegends.Tracking
                 item.scrapPersistedThroughRounds)
                 return;
 
+            LegendaryDayTracker.RecordScrapPickup(item);
+
             if (!PickedUpScrap.Add(item.NetworkObjectId))
                 return;
 

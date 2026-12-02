@@ -39,6 +39,10 @@ namespace LethalLegends.Achievements
             {
                 Register(achievement);
             }
+            foreach (var achievement in LegendaryAchievements.GetAll())
+            {
+                Register(achievement);
+            }
 
             AchievementProgressManager.SetCounter(
                 ProgressKeys.UniqueMoonsVisitedCount,

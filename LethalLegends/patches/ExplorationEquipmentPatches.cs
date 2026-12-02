@@ -64,22 +64,30 @@ namespace LethalLegends.Patches
     internal static class ExplorationEquipmentUsePatch
     {
         private static void Postfix(
-            GrabbableObject __instance,
-            bool buttonDown,
-            bool __result)
+     GrabbableObject __instance,
+     bool buttonDown,
+     bool __result)
         {
-            var player = GameNetworkManager
-                .Instance?.localPlayerController;
-
             if (!__result ||
                 !buttonDown ||
                 !__instance.IsOwner)
                 return;
 
+            var player = GameNetworkManager
+                .Instance?.localPlayerController;
+
             if (player == null ||
                 player.isPlayerDead ||
                 __instance.playerHeldBy != player)
                 return;
+
+            if (LegendaryDayTracker.NeedsWeaponTracking &&
+                (__instance is Shovel ||
+                 __instance is KnifeItem ||
+                 __instance is StunGrenadeItem))
+            {
+                LegendaryDayTracker.RecordWeaponUse();
+            }
 
             ExplorationEquipmentTracker.RecordEquipmentUse();
             FunEquipmentTracker.RecordUse(player, __instance);

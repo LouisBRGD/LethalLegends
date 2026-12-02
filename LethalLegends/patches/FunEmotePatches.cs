@@ -32,6 +32,28 @@ namespace LethalLegends.Patches
                 return;
 
             FunEmoteTracker.RecordEmote(__instance, emoteID);
+            FunTeamEmoteTracker.RecordEmote(__instance, emoteID);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerControllerB), "KillPlayerClientRpc")]
+    internal static class FunTeamEmoteDeathPatch
+    {
+        private static void Postfix(int playerId)
+        {
+            var players = StartOfRound.Instance?.allPlayerScripts;
+
+            if (players == null ||
+                playerId < 0 ||
+                playerId >= players.Length)
+                return;
+
+            var player = players[playerId];
+
+            if (player == null || !player.isPlayerDead)
+                return;
+
+            FunTeamEmoteTracker.RecordDeath(player);
         }
     }
 }

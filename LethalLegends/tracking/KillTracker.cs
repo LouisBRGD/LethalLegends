@@ -26,6 +26,8 @@ namespace LethalLegends.Tracking
                 "DoublewingAI"
             };
         private static int lastSurvivorKills;
+        public static int DailyKills => dailyKills;
+        public static int LastSurvivorKills => lastSurvivorKills;
         private static int damageVersion;
         private static readonly Dictionary<EnemyAI, int> NutcrackerFights = new();
         private static float lastJetpackUseTime = float.NegativeInfinity;

@@ -138,6 +138,7 @@ namespace LethalLegends.Tracking
                     }
                 }
             }
+            LegendaryDayTracker.CommitDay(deliveredCount, deliveredValue, survivedDay);
 
             ResetDay();
         }

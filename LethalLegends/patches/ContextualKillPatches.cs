@@ -50,6 +50,7 @@ namespace LethalLegends.Patches
                     KillTracker.ResetDamageStreak();
                     ExplorationFacilityTracker.RecordDamage();
                     ScrapDeliveryTracker.RecordDamage();
+                    LegendaryDayTracker.RecordDamage();
                 }
             }
         }
@@ -91,10 +92,13 @@ namespace LethalLegends.Patches
                     FunInverseSurvivalTracker.RecordDeath();
                     FunCompanyBellTracker.RecordDeath();
                     FunEmoteTracker.ResetDay();
+                    FunTeamEmoteTracker.RecordDeath(__instance);
                     FunStealthTracker.ResetDay();
                     FunFlashlightTracker.Reset();
                     FunMaskTracker.Reset();
                     FunMissclickTracker.Reset();
+                    LegendaryDayTracker.RecordDeath();
+                    LegendaryQuotaTracker.RecordDeath();
                 }
             }
         }
@@ -137,10 +141,25 @@ namespace LethalLegends.Patches
                 __state = (player, bracken);
             }
 
-            private static void Postfix(
-                (PlayerControllerB? player,
-                 EnemyAI? enemy) __state)
+            private static void Postfix(int playerId, (PlayerControllerB? player, EnemyAI? enemy) __state)
             {
+                var players =
+                    StartOfRound.Instance?.allPlayerScripts;
+
+                if (players != null &&
+                    playerId >= 0 &&
+                    playerId < players.Length)
+                {
+                    var player = players[playerId];
+
+                    if (player != null && player.isPlayerDead)
+                    {
+                        FunTeamEmoteTracker.RecordDeath(player);
+
+                        LegendaryQuotaTracker.RecordDeath();
+                    }
+                }
+
                 if (__state.player == null ||
                     __state.enemy == null ||
                     !__state.player.isPlayerDead)
@@ -148,8 +167,7 @@ namespace LethalLegends.Patches
 
                 EnemyCombatTracker.RecordTeammateDeath(
                     __state.enemy,
-                    __state.player
-                );
+                    __state.player);
             }
         }
     }
