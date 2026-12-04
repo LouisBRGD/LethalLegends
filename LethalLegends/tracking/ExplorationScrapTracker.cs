@@ -88,13 +88,6 @@ namespace LethalLegends.Tracking
                 deliveredCount++;
                 deliveredValue += Math.Max(0, item.scrapValue);
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][SCRAP] Moon={currentMoon}" +
-                $" | Count={deliveredCount}" +
-                $" | Value={deliveredValue}" +
-                $" | Survived={survivedDay}"
-            );
         }
 
         public static void CommitDay()

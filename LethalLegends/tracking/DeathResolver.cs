@@ -30,10 +30,6 @@ namespace LethalLegends.Tracking
             specificDeathPriority = 0;
             genericDeathType = causeOfDeath.ToString();
             deathFrame = Time.frameCount;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[DEATH RESOLVER] Pending death: {genericDeathType}"
-            );
         }
 
         // ============================================================
@@ -59,29 +55,12 @@ namespace LethalLegends.Tracking
             {
                 if (priority <= specificDeathPriority)
                 {
-                    LethalLegendsPlugin.Log.LogInfo(
-                        $"[DEATH RESOLVER] Ignored cause: {deathType}" +
-                        $" ({priority}) | Retained: {specificDeathType}" +
-                        $" ({specificDeathPriority})"
-                    );
-
                     return;
                 }
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[DEATH RESOLVER] Replacing cause: " +
-                    $"{specificDeathType} ({specificDeathPriority})" +
-                    $" -> {deathType} ({priority})"
-                );
             }
 
             specificDeathType = deathType;
             specificDeathPriority = priority;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[DEATH RESOLVER] Specific cause: {deathType}" +
-                $" | Priority: {priority}"
-            );
         }
 
         // ============================================================
@@ -112,10 +91,6 @@ namespace LethalLegends.Tracking
             pendingDeath = false;
             specificDeathType = null;
             specificDeathPriority = 0;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[DEATH RESOLVER] Resolved death: {resolvedType}"
-            );
 
             DeathTracker.RecordDeath(resolvedType, isSpecific);
         }

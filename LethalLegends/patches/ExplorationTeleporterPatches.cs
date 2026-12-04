@@ -31,9 +31,6 @@ namespace LethalLegends.Patches
 
             ExplorationShipExitPatch.RecordPosition(true);
             FunTeleporterTracker.RecordNormalTeleport();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                "[EXPLORATION][TELEPORTER] Returned to ship");
         }
     }
 
@@ -67,15 +64,9 @@ namespace LethalLegends.Patches
                 return;
 
             ExplorationFacilityTracker.ResetVisit();
-
             ExplorationShipExitPatch.RecordPosition(false);
-
             FunTeleporterTracker.RecordInverseTeleport();
-
             LegendaryDayTracker.RecordInverseTeleport();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                "[EXPLORATION][TELEPORTER] Inverse teleport completed");
         }
 
 

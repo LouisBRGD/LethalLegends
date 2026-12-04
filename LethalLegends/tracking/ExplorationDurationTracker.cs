@@ -66,10 +66,6 @@ namespace LethalLegends.Tracking
                 AchievementManager.Unlock(
                     "exploration_airbnb");
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][DURATION] " +
-                $"Facility duration={duration:F1}s");
         }
 
         // ====================================================
@@ -86,9 +82,6 @@ namespace LethalLegends.Tracking
                 if (!shipExitTime.HasValue)
                 {
                     shipExitTime = Time.realtimeSinceStartup;
-
-                    LethalLegendsPlugin.Log.LogDebug(
-                        "[EXPLORATION][DURATION] Ship exited");
                 }
 
                 return;
@@ -110,10 +103,6 @@ namespace LethalLegends.Tracking
             }
 
             CheckLateReturn();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][DURATION] " +
-                $"Outside ship duration={duration:F1}s");
         }
 
         // ====================================================

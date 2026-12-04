@@ -29,7 +29,6 @@ namespace LethalLegends.Patches
 
         private static void UnlockMonsterDeath(string monsterName, string achievementId)
         {
-            LethalLegendsPlugin.Log.LogInfo($"[MONSTER] Death by {monsterName} confirmed!");
             if (achievementId != "death_ramasseur_de_savonnette")
             {
                 DeathResolver.ReportDeathType(achievementId);

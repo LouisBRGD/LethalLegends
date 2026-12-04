@@ -627,7 +627,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Bonk",
                 "Tuer un monstre à la pelle.",
                 "Bonk",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
@@ -638,7 +638,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Agent de circulation",
                 "Tuer un monstre avec un panneau stop.",
                 "Agent de circulation",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
@@ -649,7 +649,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Psycho",
                 "Tuer un monstre avec un couteau.",
                 "Psycho",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
@@ -660,7 +660,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Contr-uno",
                 "Tuer un Nutcracker avec un fusil.",
                 "Contr-uno",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -671,7 +671,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Joyeuses Pâques",
                 "Tuer un monstre avec un œuf de Pâques.",
                 "Joyeuses Pâques",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -695,7 +695,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Terrain miné",
                 "Tuer un monstre avec une mine terrestre.",
                 "Terrain miné",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -710,7 +710,7 @@ namespace LethalLegends.Achievements.Catalog
                 "TripleKill",
                 "Tuer 3 monstres en une journée.",
                 "TripleKill",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
@@ -721,7 +721,7 @@ namespace LethalLegends.Achievements.Catalog
                 "PentaKill",
                 "Tuer 5 monstres en une journée.",
                 "PentaKill",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -732,7 +732,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Nettoyeur",
                 "Tuer 2 monstres en 10 secondes.",
                 "Nettoyeur",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -743,7 +743,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Sanguinaire",
                 "Tuer 10 monstres en une journée.",
                 "Sanguinaire",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Hard,
                 AchievementCategory.Kills
@@ -754,7 +754,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Intouchable",
                 "Tuer 5 monstres sans subir de dégâts.",
                 "Intouchable",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Hard,
                 AchievementCategory.Kills
@@ -765,7 +765,7 @@ namespace LethalLegends.Achievements.Catalog
                 "DOOM SLAYER",
                 "Tuer 30 monstres en une journée.",
                 "DOOM SLAYER",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Impossible,
                 AchievementCategory.Kills
@@ -776,7 +776,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Dernier souffle",
                 "Tuer un monstre avec 20 PV ou moins.",
                 "Dernier souffle",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -787,7 +787,7 @@ namespace LethalLegends.Achievements.Catalog
                 "The last of us",
                 "Tuer un monstre en étant le dernier survivant.",
                 "The last of us",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -798,7 +798,7 @@ namespace LethalLegends.Achievements.Catalog
                 "1V9 Carry",
                 "Tuer 10 monstres en étant le dernier survivant.",
                 "1V9 Carry",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Hard,
                 AchievementCategory.Kills
@@ -809,7 +809,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Palpatine",
                 "Tuer un monstre étourdi.",
                 "Palpatine",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -853,8 +853,8 @@ namespace LethalLegends.Achievements.Catalog
                 "BodyGuard",
                 "Tuer un monstre qui a blessé un allié.",
                 "BodyGuard",
-                AchievementVisibility.Classic,
-                "",
+                AchievementVisibility.Hint,
+                "On ne touche pas à mes amis.",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
             );
@@ -864,8 +864,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Vengeance",
                 "Tuer un monstre qui a tué un allié.",
                 "Vengeance",
-                AchievementVisibility.Classic,
-                "",
+                AchievementVisibility.Hint,
+                "Une vie pour une vie.",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
             );
@@ -875,8 +875,8 @@ namespace LethalLegends.Achievements.Catalog
                 "John Wick",
                 "Tuer un Bracken qui a tué un allié.",
                 "John Wick",
-                AchievementVisibility.Classic,
-                "",
+                AchievementVisibility.Hint,
+                "Il n'aurait jamais dû toucher à ton ami…",
                 AchievementRarity.Hard,
                 AchievementCategory.Kills
             );
@@ -886,7 +886,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Boba Fett",
                 "Tuer un ennemi dans les 10 secondes suivant l'utilisation d'un jetpack.",
                 "Boba Fett",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills
@@ -897,7 +897,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Baisse les yeux",
                 "Rendre furieux un Bracken.",
                 "Baisse les yeux",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
@@ -908,7 +908,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Casse-noisette",
                 "Tuer un Nutcracker sans subir de dégâts.",
                 "Casse-noisette",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Hard,
                 AchievementCategory.Kills
@@ -919,7 +919,7 @@ namespace LethalLegends.Achievements.Catalog
                 "0 IQ",
                 "Tuer un coéquipier.",
                 "0 IQ",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Kills
@@ -930,7 +930,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Ange guardien",
                 "Sauver un allié d'un Snare Flea.",
                 "Ange guardien",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Kills

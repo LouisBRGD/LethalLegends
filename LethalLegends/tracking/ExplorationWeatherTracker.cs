@@ -63,10 +63,6 @@ namespace LethalLegends.Tracking
                         "exploration_tsunami");
                     break;
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][WEATHER] " +
-                $"Moon={currentMoon} | Weather={weather}");
         }
 
         public static void RecordShipExit()
@@ -75,9 +71,6 @@ namespace LethalLegends.Tracking
                 return;
 
             leftShip = true;
-
-            LethalLegendsPlugin.Log.LogDebug(
-                "[EXPLORATION][WEATHER] Player left ship");
         }
 
         public static void RecordDeath()
@@ -99,12 +92,6 @@ namespace LethalLegends.Tracking
             survivedDay = player != null &&
                           !player.isPlayerDead &&
                           !diedDuringDay;
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][WEATHER] Day ended | " +
-                $"Survived={survivedDay} | " +
-                $"Eclipsed={isEclipsed} | " +
-                $"LeftShip={leftShip}");
         }
 
         public static void CommitDay()
@@ -146,10 +133,6 @@ namespace LethalLegends.Tracking
             }
 
             ExplorationRunTracker.RecordEclipseSurvived();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][WEATHER] " +
-                $"Eclipses survived={total}");
         }
 
         private static void RecordPaidMoonSurvived(string moon)
@@ -174,9 +157,6 @@ namespace LethalLegends.Tracking
             {
                 AchievementManager.Unlock("exploration_touriste_de_luxe");
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][WEATHER] " + $"Paid moons survived={survivedPaidMoons.Count}/{MoonCatalog.PaidCount}");
         }
 
         public static void ResetDay()

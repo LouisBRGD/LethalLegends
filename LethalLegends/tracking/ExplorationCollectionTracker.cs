@@ -142,11 +142,6 @@ namespace LethalLegends.Tracking
             UpdateProgress();
             CheckAchievements();
             SaveRun();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][COLLECTION] " +
-                $"Quotas={completedQuotas}" +
-                $" | Moons={RunVisitedMoons.Count}");
         }
 
         private static void UpdateProgress()
@@ -220,9 +215,6 @@ namespace LethalLegends.Tracking
                     activeSaveFile);
 
                 isDirty = false;
-
-                LethalLegendsPlugin.Log.LogDebug(
-                    "[EXPLORATION][COLLECTION] Saved");
             }
             catch (Exception ex)
             {

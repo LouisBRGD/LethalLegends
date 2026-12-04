@@ -12,7 +12,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Ramasseur de savonnette",
                 "Glisser sur un Backwater Gunkfish",
                 "Ramasseur de savonnette",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -23,7 +23,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Crack",
                 "Mourir par un Bracken",
                 "Crack",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -34,7 +34,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Arachnophobe",
                 "Mourir par une Bunker Spider",
                 "Arachnophobe",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -45,7 +45,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Viré pour faute grave",
                 "Mourir par un Butler",
                 "Viré pour faute grave",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -56,7 +56,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Victime de racket",
                 "Mourir par un Hoarding Bug",
                 "Victime de racket",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -67,7 +67,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Prankex",
                 "Mourir par un Masked",
                 "Prankex",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -78,7 +78,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Cervelle sans plomb",
                 "Mourir par un Nutcracker",
                 "Cervelle sans plomb",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -89,7 +89,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Sac à puce",
                 "Mourir par une Snare Flea",
                 "Sac à puce",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -100,7 +100,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Skill Issue",
                 "Mourir par un Thumper",
                 "Skill Issue",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -111,7 +111,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Pigeon",
                 "Mourir par un Baboon Hawk",
                 "Pigeon",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -122,7 +122,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Ferme ta gueule",
                 "Mourir par un Eyeless Dog",
                 "Ferme ta gueule",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -133,7 +133,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Litière humaine",
                 "Mourir par un Feiopar",
                 "Litière humaine",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -144,7 +144,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Happy meal",
                 "Mourir par un Forest Keeper",
                 "Happy meal",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -155,7 +155,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Donneur universel",
                 "Mourir par un Giant Sapsucker",
                 "Donneur universel",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -166,7 +166,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Enfant perdu",
                 "Mourir par un Kidnapper Fox",
                 "Enfant perdu",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -177,7 +177,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Dégradé à blanc",
                 "Mourir par un Barber",
                 "Dégradé à blanc",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -188,7 +188,7 @@ namespace LethalLegends.Achievements.Catalog
                 "High Ping",
                 "Mourir par un Coil-Head",
                 "High Ping",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -199,7 +199,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Pédophobe",
                 "Mourir par une Ghost Girl",
                 "Pédophobe",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -210,7 +210,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Oups j'ai glissé",
                 "Mourir par un Hygrodere",
                 "Oups j'ai glissé",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -221,7 +221,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Dindon de la farce",
                 "Mourir par un Jester",
                 "Dindon de la farce",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -232,7 +232,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Père indigne",
                 "Mourir par un Maneater",
                 "Père indigne",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -243,7 +243,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Cible d'entrainement",
                 "Mourir par un Old Bird",
                 "Cible d'entrainement",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -254,7 +254,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Appât",
                 "Mourir par un Earth Leviathan",
                 "Appât",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -265,7 +265,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Winnie l'ourson",
                 "Mourir par des Circuit Bees",
                 "Winnie l'ourson",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -276,7 +276,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Piqûre de rappel",
                 "Mourir par des Mask Hornets",
                 "Piqûre de rappel",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -287,7 +287,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Mort de honte",
                 "Mourir par un Spore Lizard",
                 "Mort de honte",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -298,7 +298,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Compost humain",
                 "Mourir par un Cadaver Bloom",
                 "Compost humain",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -309,7 +309,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Mauvais atterissage",
                 "Mourir par un Tulip Snake",
                 "Mauvais atterissage",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -320,7 +320,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Si proche du but",
                 "Mourir par le Company Monster",
                 "Si proche du but",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -332,7 +332,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Aveugle",
                 "Mourir d'une chute",
                 "Aveugle",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -343,7 +343,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Myope",
                 "Mourir dans un trou",
                 "Myope",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -354,7 +354,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Petit grégory",
                 "Mourir noyé",
                 "Petit grégory",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -365,7 +365,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Sarlacc",
                 "Mourir dans les sables mouvants",
                 "Sarlacc",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -376,7 +376,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Macron Explosion",
                 "Mourir à cause d'une mine terrestre",
                 "Macron Explosion",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -387,7 +387,7 @@ namespace LethalLegends.Achievements.Catalog
                 "RATATATATA",
                 "Mourir à cause d'une tourelle",
                 "RATATATATA",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -398,7 +398,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Hérisson",
                 "Mourir à cause d'un piège à pics",
                 "Hérisson",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -409,7 +409,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Passoire",
                 "Mourir à cause d'un fusil",
                 "Passoire",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -420,7 +420,7 @@ namespace LethalLegends.Achievements.Catalog
                 "BONKED",
                 "Mourir à cause d'une pelle",
                 "BONKED",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -431,7 +431,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Bavure policière",
                 "Mourir à cause d'un panneau STOP",
                 "Bavure policière",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -442,7 +442,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Victime du groupe",
                 "Mourir tué par un coéquipier",
                 "Victime du groupe",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Easy,
                 AchievementCategory.Deaths
@@ -486,7 +486,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Colis piégé",
                 "Mourir écrasé par une fusée de livraison",
                 "Colis piégé",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Deaths
@@ -514,14 +514,13 @@ namespace LethalLegends.Achievements.Catalog
                 AchievementCategory.Deaths
             );
 
-            // TODO : rédiger et valider l’indice de ce succès.
             yield return new AchievementDefinition(
                 "death_gta_vi",
                 "GTA VI",
                 "Mourir à cause d'un Cruiser",
                 "GTA VI",
                 AchievementVisibility.Hint,
-                "",
+                "Le permis n'était pas inclus.",
                 AchievementRarity.Medium,
                 AchievementCategory.Deaths
             );
@@ -531,20 +530,19 @@ namespace LethalLegends.Achievements.Catalog
                 "GRENADA",
                 "Mourir à cause d'une grenade",
                 "GRENADA",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Medium,
                 AchievementCategory.Deaths
             );
 
-            // TODO : rédiger et valider l’indice de ce succès.
             yield return new AchievementDefinition(
                 "death_orphelin",
                 "Orphelin",
                 "Mourir après avoir été abandonné par l'équipe",
                 "Orphelin",
                 AchievementVisibility.Hint,
-                "",
+                "Ohana signifie famille… normalement.",
                 AchievementRarity.Medium,
                 AchievementCategory.Deaths
             );
@@ -560,14 +558,13 @@ namespace LethalLegends.Achievements.Catalog
                 AchievementCategory.Deaths
             );
 
-            // TODO : rédiger et valider l’indice de ce succès.
             yield return new AchievementDefinition(
                 "death_picsou",
                 "Picsou",
                 "Mourir en tenant un objet de grande valeur",
                 "Picsou",
                 AchievementVisibility.Hint,
-                "",
+                "L'argent ne fait pas le bonheur.",
                 AchievementRarity.Medium,
                 AchievementCategory.Deaths
             );
@@ -605,14 +602,13 @@ namespace LethalLegends.Achievements.Catalog
                 AchievementCategory.Deaths
             );
 
-            // TODO : rédiger et valider l’indice de ce succès.
             yield return new AchievementDefinition(
                 "death_speedrun_any_death",
                 "Speedrun Any % Death",
                 "Mourir dans les 60 premières secondes",
                 "Speedrun Any % Death",
                 AchievementVisibility.Hint,
-                "",
+                "Nouveau record personnel ?",
                 AchievementRarity.Hard,
                 AchievementCategory.Deaths
             );
@@ -628,14 +624,13 @@ namespace LethalLegends.Achievements.Catalog
                 AchievementCategory.Deaths
             );
 
-            // TODO : rédiger et valider l’indice de ce succès.
             yield return new AchievementDefinition(
                 "death_braquage_rate",
                 "Braquage raté",
                 "Mourir avec plus de 500 crédits de scrap",
                 "Braquage raté",
                 AchievementVisibility.Hint,
-                "",
+                "Le butin était presque à toi.",
                 AchievementRarity.Hard,
                 AchievementCategory.Deaths
             );
@@ -645,7 +640,7 @@ namespace LethalLegends.Achievements.Catalog
                 "Jamais 2 sans 3",
                 "Mourir 3 fois de suite de la même manière",
                 "Jamais 2 sans 3",
-                AchievementVisibility.Classic,
+                AchievementVisibility.Secret,
                 "",
                 AchievementRarity.Hard,
                 AchievementCategory.Deaths
@@ -700,8 +695,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Darwin Award",
                 "Mourir 10 fois de suite de la même manière",
                 "Darwin Award",
-                AchievementVisibility.Classic,
-                "",
+                AchievementVisibility.Hint,
+                "Tu n'apprends pas de tes erreurs",
                 AchievementRarity.Impossible,
                 AchievementCategory.Deaths
             );

@@ -250,10 +250,6 @@ namespace LethalLegends.Patches
                     return;
 
                 MineAttackers[__instance] = playerWhoHit;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[MINE][HIT] " +
-                    $"Player={playerWhoHit.playerUsername}");
             }
         }
 
@@ -277,10 +273,6 @@ namespace LethalLegends.Patches
                         ? "landmine"
                         : string.Empty
                 );
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[MINE][DETONATE] " +
-                    $"Player={attacker?.playerUsername ?? "Unknown"}");
             }
 
             private static Exception? Finalizer(
@@ -326,9 +318,6 @@ namespace LethalLegends.Patches
                     return;
 
                 MineAttackers[__instance] = player;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[MINE][EXIT] Player={player.playerUsername}");
             }
         }
     }

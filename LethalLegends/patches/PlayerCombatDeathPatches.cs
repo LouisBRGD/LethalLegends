@@ -23,10 +23,6 @@ namespace LethalLegends.Patches
             }
 
             AchievementManager.Unlock(achievementId);
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"Player combat death detected: {achievementId}"
-            );
         }
 
         // ============================================================
@@ -134,10 +130,6 @@ namespace LethalLegends.Patches
                 }
 
                 Unlock("death_victime_du_groupe");
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"Friendly fire weapon: {__state.weaponName}"
-                );
 
                 switch (__state.weaponName)
                 {

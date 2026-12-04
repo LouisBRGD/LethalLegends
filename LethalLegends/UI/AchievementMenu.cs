@@ -1,5 +1,4 @@
-using System;
-using System.Linq;
+using LethalLegends.Localization;
 using UnityEngine;
 using LethalLegends.Achievements;
 using LethalLegends.Titles;
@@ -15,10 +14,31 @@ namespace LethalLegends.UI
 
         public static Action? OnClose;
 
-        private static readonly string[] CategoryLabels =
+        private static readonly string[] CategoryLabelsFr =
         {
             "TOUTES", "MORTS", "KILLS", "EXPLORATION",
             "SCRAP & ÉCONOMIE", "FUN & SECRETS", "DÉFIS LÉGENDAIRES"
+        };
+
+        private static readonly string[] CategoryLabelsEn =
+        {
+            "ALL", "DEATHS", "KILLS", "EXPLORATION",
+            "SCRAP & ECONOMY", "FUN & SECRETS", "LEGENDARY CHALLENGES"
+        };
+
+        private static string[] CategoryLabels =>
+            LocalizationManager.IsFrench
+                ? CategoryLabelsFr
+                : CategoryLabelsEn;
+
+        private static readonly string[] FiltersFr =
+        {
+            "TOUS", "DÉBLOQUÉS", "VERROUILLÉS"
+        };
+
+        private static readonly string[] FiltersEn =
+        {
+            "ALL", "UNLOCKED", "LOCKED"
         };
 
         private static readonly AchievementCategory[] Categories =
@@ -113,7 +133,23 @@ namespace LethalLegends.UI
                 float margin = 32f;
                 float headerBottom = 156f;
                 GUI.Label(new Rect(margin, 22f, 500f, 48f), "LETHAL LEGENDS", titleStyle!);
-                GUI.Label(new Rect(margin, 69f, 600f, 24f), "TA COLLECTION DE SUCCÈS", mutedStyle!);
+                GUI.Label(new Rect(margin, 69f, 600f, 24f), T("TA COLLECTION DE SUCCÈS", "YOUR ACHIEVEMENT COLLECTION"), mutedStyle!);
+
+                if (RoundedButton(
+                    new Rect(viewWidth - 212f, 30f, 56f, 42f),
+                    "EN",
+                    !LocalizationManager.IsFrench))
+                {
+                    LocalizationManager.SetLanguage("en");
+                }
+
+                if (RoundedButton(
+                    new Rect(viewWidth - 146f, 30f, 56f, 42f),
+                    "FR",
+                    LocalizationManager.IsFrench))
+                {
+                    LocalizationManager.SetLanguage("fr");
+                }
 
                 if (RoundedButton(new Rect(viewWidth - 76f, 30f, 44f, 42f), "X"))
                 {
@@ -122,12 +158,12 @@ namespace LethalLegends.UI
                 }
 
                 float tabY = 103f;
-                if (RoundedButton(new Rect(margin, tabY, 205f, 43f), "SUCCÈS", selectedTab == 0))
+                if (RoundedButton(new Rect(margin, tabY, 205f, 43f), T("SUCCÈS", "ACHIEVEMENTS"), selectedTab == 0))
                 {
                     selectedTab = 0;
                     scrollPosition = Vector2.zero;
                 }
-                if (RoundedButton(new Rect(margin + 219f, tabY, 205f, 43f), "TITRES", selectedTab == 1))
+                if (RoundedButton(new Rect(margin + 219f, tabY, 205f, 43f), T("TITRES", "TITLES"), selectedTab == 1))
                 {
                     selectedTab = 1;
                     scrollPosition = Vector2.zero;
@@ -160,7 +196,7 @@ namespace LethalLegends.UI
         {
             CartoonUI.DrawRoundedRect(area, Sidebar, 20);
             GUI.Label(new Rect(area.x + 22f, area.y + 20f, area.width - 44f, 35f),
-                "CATÉGORIES", headingStyle!);
+                T("CATÉGORIES", "CATEGORIES"), headingStyle!);
 
             for (int i = 0; i < CategoryLabels.Length; i++)
             {
@@ -182,9 +218,9 @@ namespace LethalLegends.UI
 
             CartoonUI.DrawRoundedRect(new Rect(area.x, area.y, area.width, 125f), Sidebar, 18);
             GUI.Label(new Rect(area.x + 22f, area.y + 13f, area.width - 44f, 34f),
-                "PROGRESSION", headingStyle!);
+                T("PROGRESSION", "PROGRESS"), headingStyle!);
             GUI.Label(new Rect(area.x + 22f, area.y + 48f, area.width - 44f, 24f),
-                $"{unlocked} / {total} succès débloqués", goldStyle!);
+                $"{unlocked} / {total} {T("succès débloqués", "achievements unlocked")}", goldStyle!);
 
             Rect progressBar = new Rect(area.x + 22f, area.y + 87f, area.width - 44f, 12f);
             CartoonUI.DrawRoundedRect(progressBar, ButtonBackground, 6);
@@ -197,7 +233,9 @@ namespace LethalLegends.UI
 
             float filtersY = area.y + 144f;
             float buttonWidth = Mathf.Min(152f, (area.width - 24f) / 3f);
-            string[] filters = { "TOUS", "DÉBLOQUÉS", "VERROUILLÉS" };
+            string[] filters = LocalizationManager.IsFrench
+                ? FiltersFr
+                : FiltersEn;
             for (int i = 0; i < filters.Length; i++)
             {
                 if (RoundedButton(new Rect(area.x + i * (buttonWidth + 10f),
@@ -220,7 +258,7 @@ namespace LethalLegends.UI
             }).ToList();
 
             GUI.Label(new Rect(area.x + 2f, area.y + 193f, area.width - 4f, 28f),
-                $"{filtered.Count} SUCCÈS", goldStyle!);
+                $"{filtered.Count} {T("SUCCÈS", "ACHIEVEMENTS")}", goldStyle!);
 
             Rect scrollArea = new Rect(
     area.x,
@@ -275,7 +313,7 @@ namespace LethalLegends.UI
             {
                 GUI.Label(
                     new Rect(0f, 0f, availableWidth, 40f),
-                    "Aucun succès pour ces filtres.",
+                    T("Aucun succès pour ces filtres.", "No achievements match these filters."),
                     mutedStyle!
                 );
             }
@@ -315,18 +353,18 @@ namespace LethalLegends.UI
 
             string name = secret
                 ? "???"
-                : achievement.Name;
+                : achievement.LocalizedName;
 
             string description = secret
-                ? "Succès secret"
+                ? T("Succès secret", "Secret achievement")
                 : !unlocked &&
                   achievement.Visibility == AchievementVisibility.Hint
-                    ? "Indice : " + achievement.Hint
-                    : achievement.Description;
+                    ? T("Indice : ", "Hint: ") + achievement.LocalizedHint
+                    : achievement.LocalizedDescription;
 
             string title = unlocked
-                ? "Titre : " + achievement.Title
-                : "Titre : ???";
+                ? T("Titre : ", "Title: ") + achievement.LocalizedTitle
+                : T("Titre : ???", "Title: ???");
 
             string symbol = unlocked ? "*" : "?";
 
@@ -458,7 +496,7 @@ namespace LethalLegends.UI
                         card.width - 20f,
                         20f
                     ),
-                    unlocked ? "OBTENU" : "VERROUILLÉ",
+                    unlocked ? T("OBTENU", "UNLOCKED") : T("VERROUILLÉ", "LOCKED"),
                     cardStatusStyle
                 );
 
@@ -534,12 +572,16 @@ namespace LethalLegends.UI
         {
             CartoonUI.DrawRoundedRect(new Rect(area.x, area.y, area.width, 116f), Sidebar, 18);
             GUI.Label(new Rect(area.x + 24f, area.y + 15f, area.width - 230f, 35f),
-                "MES TITRES", headingStyle!);
+                T("MES TITRES", "MY TITLES"), headingStyle!);
             string equipped = TitleManager.GetSelectedTitle();
             GUI.Label(new Rect(area.x + 24f, area.y + 58f, area.width - 230f, 27f),
-                "TITRE ACTUEL : " + (string.IsNullOrEmpty(equipped) ? "AUCUN" : equipped), goldStyle!);
+                T("TITRE ACTUEL : ", "CURRENT TITLE: ") +
+                (string.IsNullOrEmpty(equipped)
+                    ? T("AUCUN", "NONE")
+                    : TitleManager.GetLocalizedTitle(equipped)),
+                goldStyle!);
             if (RoundedButton(new Rect(area.xMax - 198f, area.y + 39f, 173f, 39f),
-                "RETIRER LE TITRE"))
+                T("RETIRER LE TITRE", "UNEQUIP TITLE")))
             {
                 TitleManager.UnequipTitle();
             }
@@ -550,7 +592,7 @@ namespace LethalLegends.UI
             GUILayout.BeginArea(scrollArea);
             scrollPosition = GUILayout.BeginScrollView(scrollPosition, false, true);
             if (titles.Count == 0)
-                GUILayout.Label("Aucun titre débloqué pour le moment.", mutedStyle!);
+                GUILayout.Label(T("Aucun titre débloqué pour le moment.", "No titles unlocked yet."), mutedStyle!);
 
             foreach (string title in titles)
             {
@@ -558,9 +600,9 @@ namespace LethalLegends.UI
                 Rect card = GUILayoutUtility.GetRect(100f, 78f, GUILayout.ExpandWidth(true));
                 CartoonUI.DrawRoundedRect(card, CardBackground, 16);
                 GUI.Label(new Rect(card.x + 24f, card.y + 23f, card.width - 215f, 30f),
-                    title, textStyle!);
+                    TitleManager.GetLocalizedTitle(title), textStyle!);
                 if (RoundedButton(new Rect(card.xMax - 175f, card.y + 19f, 148f, 40f),
-                    isEquipped ? "ÉQUIPÉ" : "ÉQUIPER", isEquipped) && !isEquipped)
+                    isEquipped ? T("ÉQUIPÉ", "EQUIPPED") : T("ÉQUIPER", "EQUIP"), isEquipped) && !isEquipped)
                 {
                     TitleManager.EquipTitle(title);
                 }
@@ -568,6 +610,11 @@ namespace LethalLegends.UI
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
+        }
+
+        private static string T(string french, string english)
+        {
+            return LocalizationManager.Translate(french, english);
         }
     }
 }

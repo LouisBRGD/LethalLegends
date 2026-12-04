@@ -53,13 +53,6 @@ namespace LethalLegends.Patches
                     return;
 
                 EnemyCombatNetworkSync.ReportAttack(__instance, killed);
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[ENEMY ATTACK] " +
-                    $"Enemy={__instance.NetworkObjectId} | " +
-                    $"Victim={player.playerUsername} | " +
-                    $"Damage={__state.health - player.health} | " +
-                    $"Killed={killed}");
             }
         }
     }

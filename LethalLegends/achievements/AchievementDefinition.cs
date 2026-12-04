@@ -1,3 +1,5 @@
+using LethalLegends.Localization;
+
 namespace LethalLegends.Achievements
 {
     public class AchievementDefinition
@@ -12,6 +14,18 @@ namespace LethalLegends.Achievements
 
         public AchievementRarity Rarity { get; }
         public AchievementCategory Category { get; }
+
+        public string LocalizedName =>
+            AchievementTranslations.GetName(Id, Name);
+
+        public string LocalizedDescription =>
+            AchievementTranslations.GetDescription(Id, Description);
+
+        public string LocalizedHint =>
+            AchievementTranslations.GetHint(Id, Hint);
+
+        public string LocalizedTitle =>
+            AchievementTranslations.GetTitle(Id, Title);
 
         // ============================================================
         // ACHIEVEMENT PROGRESSION

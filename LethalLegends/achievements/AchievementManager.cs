@@ -14,8 +14,6 @@ namespace LethalLegends.Achievements
 
         public static void Initialize()
         {
-            RegisterTestAchievements();
-
             foreach (AchievementDefinition achievement in DeathAchievements.GetAll())
             {
                 Register(achievement);
@@ -87,42 +85,6 @@ namespace LethalLegends.Achievements
             }
 
             Achievements.Add(achievement.Id, achievement);
-        }
-
-        private static void RegisterTestAchievements()
-        {
-            Register(new AchievementDefinition(
-                "first_death",
-                "Bienvenue dans la Compagnie",
-                "Mourir pour la première fois.",
-                "Chair à canon",
-                AchievementVisibility.Classic,
-                "",
-                AchievementRarity.Hard,
-                AchievementCategory.Deaths
-            ));
-
-            Register(new AchievementDefinition(
-                "first_steps",
-                "Premier pas",
-                "Marcher quelques secondes.",
-                "Promeneur du dimanche",
-                AchievementVisibility.Hint,
-                "Il faut bien commencer quelque part...",
-                AchievementRarity.Impossible,
-                AchievementCategory.Exploration
-            ));
-
-            Register(new AchievementDefinition(
-                "curious",
-                "Curieux, toi !",
-                "Ouvrir le menu des succès.",
-                "Petit curieux",
-                AchievementVisibility.Secret,
-                "",
-                AchievementRarity.Ultimate,
-                AchievementCategory.FunSecrets
-            ));
         }
 
         public static bool Unlock(string achievementId)

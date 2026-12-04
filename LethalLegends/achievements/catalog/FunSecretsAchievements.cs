@@ -16,7 +16,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Être téléporté 1 fois avec un téléporteur classique.",
                 AchievementRarity.Easy,
                 ProgressKeys.TotalNormalTeleports,
-                1
+                1,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -25,7 +26,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Être téléporté 10 fois avec un téléporteur classique.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalNormalTeleports,
-                10
+                10,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -34,7 +36,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Être téléporté 100 fois avec un téléporteur classique.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalNormalTeleports,
-                100
+                100,
+                visibility: AchievementVisibility.Classic
             );
 
             // ====================================================
@@ -47,7 +50,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Être téléporté 1 fois avec un téléporteur inversé.",
                 AchievementRarity.Easy,
                 ProgressKeys.TotalInverseTeleports,
-                1
+                1,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -56,7 +60,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Être téléporté 10 fois avec un téléporteur inversé.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalInverseTeleports,
-                10
+                10,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -65,7 +70,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Être téléporté 50 fois avec un téléporteur inversé.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalInverseTeleports,
-                50
+                50,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -93,7 +99,9 @@ namespace LethalLegends.Achievements.Catalog
                 "fun_ange_de_la_mort",
                 "Ange de la mort",
                 "Téléporter un coéquipier ayant moins de 20 PV alors qu'un monstre se trouve à moins de 5 mètres de lui.",
-                AchievementRarity.Hard
+                AchievementRarity.Hard,
+                visibility: AchievementVisibility.Hint,
+                hint: "Une seconde de plus et il était trop tard."
             );
 
             yield return Create(
@@ -107,7 +115,9 @@ namespace LethalLegends.Achievements.Catalog
                 "fun_roulette_russe",
                 "Roulette Russe",
                 "Faire revenir toute l'équipe vivante après une téléportation inversée de chaque joueur le même jour.",
-                AchievementRarity.Impossible
+                AchievementRarity.Impossible,
+                visibility: AchievementVisibility.Hint,
+                hint: "Tout le monde tente sa chance. Tout le monde revient."
             );
 
             yield return Create(
@@ -116,17 +126,19 @@ namespace LethalLegends.Achievements.Catalog
                 "Survivre à 10 journées consécutives en utilisant un téléporteur inversé chaque jour.",
                 AchievementRarity.Impossible,
                 ProgressKeys.InverseTeleportSurvivalStreak,
-                10
+                10,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
-    "fun_serveur",
-    "Serveur",
-    "Faire sonner la cloche de la Compagnie 1 fois.",
-    AchievementRarity.Easy,
-    ProgressKeys.TotalCompanyBellRings,
-    1
-);
+                "fun_serveur",
+                "Serveur",
+                "Faire sonner la cloche de la Compagnie 1 fois.",
+                AchievementRarity.Easy,
+                ProgressKeys.TotalCompanyBellRings,
+                1,
+                            visibility: AchievementVisibility.Classic
+            );
 
             yield return Create(
                 "fun_ding_dong",
@@ -134,7 +146,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Faire sonner la cloche de la Compagnie 10 fois.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalCompanyBellRings,
-                10
+                10,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -143,7 +156,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Faire sonner la cloche de la Compagnie 100 fois.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalCompanyBellRings,
-                100
+                100,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -166,7 +180,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Utiliser un objet sonore 1 fois.",
                 AchievementRarity.Easy,
                 ProgressKeys.TotalNoiseMakerUses,
-                1
+                1,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -175,7 +190,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Utiliser un objet sonore 25 fois.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalNoiseMakerUses,
-                25
+                25,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -184,7 +200,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Utiliser un objet sonore 100 fois.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalNoiseMakerUses,
-                100
+                100,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -226,14 +243,18 @@ namespace LethalLegends.Achievements.Catalog
                 "fun_taunter_professionnel",
                 "Taunter professionnel",
                 "Danser à proximité de 3 espèces de monstres différentes durant une même journée et revenir vivant au vaisseau.",
-                AchievementRarity.Hard
+                AchievementRarity.Hard,
+                visibility: AchievementVisibility.Hint,
+                hint: "Tous les monstres n'apprécient pas la même danse."
             );
 
             yield return Create(
                 "fun_assassins_creed",
                 "Assassin's creed",
                 "Rester à moins de 5 mètres d'un même monstre pendant 30 secondes sans l'attaquer et revenir vivant.",
-                AchievementRarity.Hard
+                AchievementRarity.Hard,
+                visibility: AchievementVisibility.Hint,
+                hint: "Reste proche de ta cible sans sortir ton arme."
             );
 
             yield return Create(
@@ -247,14 +268,18 @@ namespace LethalLegends.Achievements.Catalog
                 "fun_versailles",
                 "C'est pas Versailles ici",
                 "Allumer et éteindre sa lampe 10 fois en 10 secondes.",
-                AchievementRarity.Easy
+                AchievementRarity.Easy,
+                visibility: AchievementVisibility.Hint,
+                hint: "Arrête de jouer avec la lumière !"
             );
 
             yield return Create(
                 "fun_selection_naturelle",
                 "Sélection naturelle",
                 "Maintenir un masque devant son visage pendant 3 secondes sans se transformer.",
-                AchievementRarity.Easy
+                AchievementRarity.Easy,
+                visibility: AchievementVisibility.Hint,
+                hint: "Résiste à la tentation de porter un autre visage."
             );
 
             yield return Create(
@@ -289,21 +314,27 @@ namespace LethalLegends.Achievements.Catalog
                 "fun_ingenieur_autrement",
                 "Ingénieur Autrement",
                 "Déployer 3 échelles extensibles différentes durant une même journée.",
-                AchievementRarity.Hard
+                AchievementRarity.Hard,
+                visibility: AchievementVisibility.Hint,
+                hint: "Pourquoi se contenter d'une seule échelle ?"
             );
 
             yield return Create(
                 "fun_forces_speciales",
                 "Forces spéciales",
                 "Utiliser 5 équipements différents durant une même journée et revenir vivant au vaisseau.",
-                AchievementRarity.Hard
+                AchievementRarity.Hard,
+                visibility: AchievementVisibility.Hint,
+                hint: "Un bon soldat sait utiliser tout son équipement."
             );
 
             yield return Create(
                 "fun_gign",
                 "GIGN",
                 "Faire revenir toute l'équipe vivante après une journée où chaque joueur a utilisé 5 équipements différents.",
-                AchievementRarity.Impossible
+                AchievementRarity.Impossible,
+                visibility: AchievementVisibility.Hint,
+                hint: "Une équipe polyvalente est une équipe qui survit."
             );
 
             yield return Create(
@@ -317,7 +348,9 @@ namespace LethalLegends.Achievements.Catalog
                 "fun_danse_de_la_mort",
                 "Danse de la mort",
                 "Faire danser toute l'équipe simultanément à l'extérieur durant une éclipse et revenir tous vivants au vaisseau.",
-                AchievementRarity.Impossible
+                AchievementRarity.Impossible,
+                visibility: AchievementVisibility.Hint,
+                hint: "Quand le soleil disparaît, que la fête commence."
             );
         }
 
@@ -327,15 +360,17 @@ namespace LethalLegends.Achievements.Catalog
             string description,
             AchievementRarity rarity = AchievementRarity.Easy,
             string progressKey = "",
-            long progressTarget = 0)
+            long progressTarget = 0,
+            AchievementVisibility visibility = AchievementVisibility.Secret,
+            string hint = "")
         {
             return new AchievementDefinition(
                 id,
                 name,
                 description,
                 name,
-                AchievementVisibility.Classic,
-                "",
+                visibility,
+                hint,
                 rarity,
                 AchievementCategory.FunSecrets,
                 progressKey: progressKey,

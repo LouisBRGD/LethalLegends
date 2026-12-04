@@ -1,5 +1,5 @@
 
-using System.Linq;
+using LethalLegends.Localization;
 using UnityEngine;
 using Unity.Netcode;
 using GameNetcodeStuff;
@@ -13,13 +13,13 @@ namespace LethalLegends.Titles
         private GameObject? titleObject;
         private const float TitleRefreshInterval = 0.1f;
         private float nextTitleRefreshTime;
-
         private string cachedTitle = string.Empty;
+        private string cachedLocalizedTitle = string.Empty;
+        private bool cachedIsFrench;
         private AchievementRarity cachedRarity = AchievementRarity.Easy;
         private int lastUltimateFrame = -1;
         private TextMesh? titleText;
         private Material? titleMaterial;
-
         private static readonly string[] UltimateSymbols =
         {
             "✦", "✧", "✶", "✷", "✹", "✺", "✳", "✴"
@@ -104,11 +104,9 @@ namespace LethalLegends.Titles
                 UpdateTitle();
             }
 
-            // Aucun traitement si le titre est masqué.
             if (!titleObject.activeSelf)
                 return;
 
-            // Conserve la fluidité de l'arc-en-ciel.
             if (cachedRarity == AchievementRarity.Ultimate)
             {
                 titleText.color =
@@ -163,8 +161,9 @@ namespace LethalLegends.Titles
                 return;
             }
 
-            // Recherche uniquement lorsque le titre change.
-            if (cachedTitle != title)
+            bool titleChanged = cachedTitle != title;
+
+            if (titleChanged)
             {
                 cachedTitle = title;
 
@@ -175,15 +174,24 @@ namespace LethalLegends.Titles
                 cachedRarity =
                     achievement?.Rarity ?? AchievementRarity.Easy;
 
-                titleText.text = title;
-
                 titleText.color =
                     TitleColorManager.GetColor(cachedRarity);
+            }
+
+            bool isFrench = LocalizationManager.IsFrench;
+
+            if (titleChanged || cachedIsFrench != isFrench)
+            {
+                cachedIsFrench = isFrench;
+
+                cachedLocalizedTitle =
+                    TitleManager.GetLocalizedTitle(title);
+
+                titleText.text = cachedLocalizedTitle;
 
                 lastUltimateFrame = -1;
             }
 
-            // Animation des symboles Ultimate.
             if (cachedRarity == AchievementRarity.Ultimate)
             {
                 int frame = Mathf.FloorToInt(
@@ -202,7 +210,7 @@ namespace LethalLegends.Titles
 
                 titleText.text =
                     $"{UltimateSymbols[leftIndex]} " +
-                    $"{cachedTitle} " +
+                    $"{cachedLocalizedTitle} " +
                     $"{UltimateSymbols[rightIndex]}";
             }
         }

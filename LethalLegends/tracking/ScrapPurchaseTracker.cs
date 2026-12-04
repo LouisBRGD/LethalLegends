@@ -71,7 +71,7 @@ namespace LethalLegends.Tracking
                 AchievementManager.Unlock("scrap_loup_de_wall_street");
 
             if (creditsSpent >= 2000)
-                AchievementManager.Unlock("scrap_blck_friday");
+                AchievementManager.Unlock("scrap_black_friday");
         }
     }
 }

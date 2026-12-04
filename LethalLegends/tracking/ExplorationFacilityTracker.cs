@@ -65,10 +65,6 @@ namespace LethalLegends.Tracking
                 AchievementManager.Unlock(
                     "exploration_habitue");
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][FACILITY] Entry | " +
-                $"Entrance={entranceId} | Total={total}");
         }
 
         private static void RecordExit(int entranceId)
@@ -93,13 +89,6 @@ namespace LethalLegends.Tracking
                         "exploration_par_derriere");
                 }
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][FACILITY] Exit | " +
-                $"Entry={entryEntranceId} | " +
-                $"Exit={entranceId} | " +
-                $"TookDamage={tookDamageInside}");
-
             ResetVisit();
         }
 
@@ -125,10 +114,6 @@ namespace LethalLegends.Tracking
                 AchievementManager.Unlock(
                     "exploration_magicien");
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][FACILITY] " +
-                $"Fire exit uses={total}");
         }
 
         public static void RecordDamage()

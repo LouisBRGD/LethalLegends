@@ -55,11 +55,6 @@ namespace LethalLegends.Tracking
 
                 RecordUniqueMoon(moonName);
             }
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][LANDING] Moon={moonName} | " +
-                $"Total={totalLandings}"
-            );
         }
 
         // ========================================================
@@ -104,11 +99,6 @@ namespace LethalLegends.Tracking
                 AchievementProgressManager.SetCounter(
                     ProgressKeys.UniqueMoonsVisitedCount,
                     visitedMoons.Count
-                );
-
-                LethalLegendsPlugin.Log.LogDebug(
-                    $"[EXPLORATION][MOONS] " +
-                    $"{visitedMoons.Count}/{MoonCatalog.TotalCount}"
                 );
             }
 
