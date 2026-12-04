@@ -13,6 +13,7 @@ using GameNetcodeStuff;
 using Unity.Netcode;
 using LethalLegends.Patches;
 using LethalLegends.Tracking;
+using System.IO;
 
 namespace LethalLegends
 {
@@ -66,6 +67,9 @@ namespace LethalLegends
         private void Awake()
         {
             Log = Logger;
+
+            gameObject.hideFlags |= HideFlags.HideAndDontSave;
+
             Log.LogInfo("Lethal Legends v1.0.0 chargé !");
 
             // Sauvegarde et chargement des succès
@@ -76,11 +80,13 @@ namespace LethalLegends
             // Sauvegarde et chargement du titre équipé
             TitleManager.Initialize(Config);
 
+            string pluginDirectory = Path.GetDirectoryName(Info.Location)!;
+
             // Chargement des icônes
-            AchievementIcons.Initialize(BepInEx.Paths.PluginPath);
+            AchievementIcons.Initialize(pluginDirectory);
 
             // Chargement des sons
-            AchievementSounds.Initialize(Config);
+            AchievementSounds.Initialize(Config, pluginDirectory);
 
             // Safe Harmony patch loading
             Harmony harmony = new Harmony("com.lethallegends.mod");
@@ -282,8 +288,7 @@ namespace LethalLegends
         // ACHIEVEMENTS MENU TOGGLE
         // ============================================================
 
-        private void OnToggleAchievementsMenu(
-            InputAction.CallbackContext context)
+        private void OnToggleAchievementsMenu(InputAction.CallbackContext context)
         {
             if (achievementsMenuOpen)
             {

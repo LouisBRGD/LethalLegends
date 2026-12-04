@@ -20,13 +20,15 @@ namespace LethalLegends.UI
 
             string iconsDirectory = System.IO.Path.Combine(
                 pluginDirectory,
-                "LethalLegends",
                 "Icons"
             );
 
             if (!System.IO.Directory.Exists(iconsDirectory))
             {
-                System.IO.Directory.CreateDirectory(iconsDirectory);
+                LethalLegendsPlugin.Log.LogWarning(
+                    $"Icons directory not found: {iconsDirectory}"
+                );
+                return;
             }
 
             foreach (string file in System.IO.Directory.GetFiles(
@@ -50,6 +52,7 @@ namespace LethalLegends.UI
                     UnityEngine.Object.Destroy(texture);
                 }
             }
+            LethalLegendsPlugin.Log.LogInfo($"{icons.Count} achievement icons loaded.");
         }
 
         public static Texture2D? Get(string achievementId)

@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using BepInEx.Configuration;
 using UnityEngine;
 using LethalLegends.Achievements;
@@ -16,11 +13,19 @@ namespace LethalLegends.UI
         // ============================================================
         // AUDIO INITIALIZATION
         // ============================================================
-        public static void Initialize(ConfigFile config)
+        public static void Initialize(ConfigFile config, string pluginDirectory)
         {
             volume = config.Bind("Audio", "AchievementVolume", 0.5f,
                 new ConfigDescription("Volume des sons de succes", new AcceptableValueRange<float>(0f, 1f)));
-            string directory = Path.Combine(BepInEx.Paths.PluginPath, "LethalLegends", "Sounds");
+            string directory = Path.Combine(pluginDirectory, "Sounds");
+
+            if (!Directory.Exists(directory))
+            {
+                LethalLegendsPlugin.Log.LogWarning(
+                    $"Sounds directory not found: {directory}"
+                );
+                return;
+            }
             foreach (AchievementRarity rarity in Enum.GetValues(typeof(AchievementRarity)))
             {
                 try
@@ -34,6 +39,7 @@ namespace LethalLegends.UI
                     LethalLegendsPlugin.Log.LogWarning($"Achievement audio {rarity}: {e.Message}");
                 }
             }
+            LethalLegendsPlugin.Log.LogInfo($"{clips.Count} achievement sounds loaded.");
         }
 
         // ============================================================
