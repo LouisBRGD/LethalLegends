@@ -18,8 +18,6 @@ namespace LethalLegends.Patches
         private static void Unlock(string achievementId)
         {
             AchievementManager.Unlock(achievementId);
-            LethalLegendsPlugin.Log.LogInfo(
-                $"Contextual death detected: {achievementId}");
         }
 
         // ============================================================
@@ -48,9 +46,6 @@ namespace LethalLegends.Patches
 
                 lastTeammateDamageTime = float.NegativeInfinity;
                 lastRescueHitTime = float.NegativeInfinity;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    "[ROUND] Contextual tracking reset");
             }
         }
 
@@ -108,9 +103,6 @@ namespace LethalLegends.Patches
                     return;
 
                 hasBroughtScrapThisRound = true;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[SCRAP] Delivered: {gObject.itemProperties.itemName}");
             }
         }
 
@@ -223,12 +215,6 @@ namespace LethalLegends.Patches
                 if (!__state.wasAlive || !__instance.isPlayerDead)
                     return;
 
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[INVENTORY DEATH] " +
-                    $"Full: {__state.inventoryFull} | " +
-                    $"Held scrap: {__state.heldScrapValue} | " +
-                    $"Total scrap: {__state.totalScrapValue}");
-
                 if (__state.inventoryFull)
                     Unlock("death_chronopost");
 
@@ -314,11 +300,6 @@ namespace LethalLegends.Patches
 
                 lastDeathTime = __state.deathTime;
 
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[TIMED DEATH] " +
-                    $"Round time: {__state.roundTime:F2}s | " +
-                    $"Ship distance: {__state.shipDistance:F2}m");
-
                 if (__state.roundTime <= SpeedrunThreshold)
                     Unlock("death_speedrun_any_death");
 
@@ -351,10 +332,6 @@ namespace LethalLegends.Patches
                 float elapsedTime =
                     __instance.timeWhenShipStartedLeaving -
                     lastDeathTime;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[DEPARTURE] Death before departure: " +
-                    $"{elapsedTime:F2}s");
 
                 if (elapsedTime >= 0f &&
                     elapsedTime <= DepartureDeathThreshold)
@@ -417,9 +394,6 @@ namespace LethalLegends.Patches
             {
                 if (__state && __instance.isPlayerDead)
                 {
-                    LethalLegendsPlugin.Log.LogInfo(
-                        "[ABANDONED] Left behind by teammates");
-
                     Unlock("death_orphelin");
                 }
             }
@@ -452,9 +426,6 @@ namespace LethalLegends.Patches
             {
                 if (__state && __instance.isPlayerDead)
                 {
-                    LethalLegendsPlugin.Log.LogInfo(
-                        "[CORPSE CARRIER] Died while carrying a body");
-
                     Unlock("death_croque_mort");
                 }
             }
@@ -493,13 +464,7 @@ namespace LethalLegends.Patches
                     __instance.health >= __state)
                     return;
 
-                lastTeammateDamageTime =
-                    Time.realtimeSinceStartup;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[RESCUE] Teammate damaged: " +
-                    $"{__instance.playerUsername} | " +
-                    $"Damage: {damageNumber}");
+                lastTeammateDamageTime = Time.realtimeSinceStartup;
             }
         }
 
@@ -555,21 +520,12 @@ namespace LethalLegends.Patches
                     return;
 
                 float now = Time.realtimeSinceStartup;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[RESCUE] Enemy damaged: " +
-                    $"{__instance.enemyType.enemyName}");
-
-                float elapsedTime =
-                    now - __state.teammateDamageTime;
+                float elapsedTime = now - __state.teammateDamageTime;
 
                 if (elapsedTime >= 0f &&
                     elapsedTime <= RescueTimeThreshold)
                 {
                     lastRescueHitTime = now;
-
-                    LethalLegendsPlugin.Log.LogInfo(
-                        $"[RESCUE] Rescue attempt detected");
                 }
             }
         }
@@ -621,9 +577,6 @@ namespace LethalLegends.Patches
 
                 if (__state)
                 {
-                    LethalLegendsPlugin.Log.LogInfo(
-                        "[RESCUE] Died during rescue attempt");
-
                     Unlock("death_jesus_christ");
                 }
 

@@ -48,13 +48,6 @@ namespace LethalLegends.Tracking
             isDirty = true;
 
             UpdateProgress();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][RUN] " +
-                $"Moons={RunMoons.Count}/11 | " +
-                $"Free={RunFreeMoons.Count}/6 | " +
-                $"WithoutDeath={MoonsWithoutDeath.Count}/11"
-            );
         }
 
         private static void UpdateProgress()
@@ -140,9 +133,6 @@ namespace LethalLegends.Tracking
 
             AchievementProgressManager.ResetCounter(
                 ProgressKeys.EclipsedDaysWithoutDeath);
-
-            LethalLegendsPlugin.Log.LogDebug(
-                "[EXPLORATION][RUN] Death streak reset");
         }
 
         public static void ResetRun()
@@ -162,9 +152,6 @@ namespace LethalLegends.Tracking
 
             UpdateProgress();
             SaveRun();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                "[EXPLORATION][RUN] Run reset");
         }
 
         public static void InitializeSession()
@@ -236,14 +223,6 @@ namespace LethalLegends.Tracking
 
             UpdateProgress();
             CheckAchievements();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][RUN] Session initialized | " +
-                $"Save={activeSaveFile ?? "Session only"} | " +
-                $"Moons={RunMoons.Count}/11 | " +
-                $"Free={RunFreeMoons.Count}/6 | " +
-                $"WithoutDeath={MoonsWithoutDeath.Count}/11"
-            );
         }
 
         public static void SaveRun()
@@ -280,11 +259,6 @@ namespace LethalLegends.Tracking
                     activeSaveFile);
 
                 isDirty = false;
-
-                LethalLegendsPlugin.Log.LogDebug(
-                    $"[EXPLORATION][RUN] Saved | " +
-                    $"Moons={RunMoons.Count} | " +
-                    $"WithoutDeath={MoonsWithoutDeath.Count}");
             }
             catch (Exception ex)
             {
@@ -322,13 +296,6 @@ namespace LethalLegends.Tracking
 
             CheckAchievements();
             SaveRun();
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][RUN] Day committed | " +
-                $"Moons={RunMoons.Count}/11 | " +
-                $"Free={RunFreeMoons.Count}/6 | " +
-                $"WithoutDeath={MoonsWithoutDeath.Count}/11 | " +
-                $"Eclipses={eclipsedDaysWithoutDeath}/5");
         }
 
         public static void RecordEclipseSurvived()
@@ -342,10 +309,6 @@ namespace LethalLegends.Tracking
             AchievementProgressManager.SetCounter(
                 ProgressKeys.EclipsedDaysWithoutDeath,
                 eclipsedDaysWithoutDeath);
-
-            LethalLegendsPlugin.Log.LogDebug(
-                $"[EXPLORATION][RUN] " +
-                $"Eclipses without death={eclipsedDaysWithoutDeath}/5");
         }
     }
 }

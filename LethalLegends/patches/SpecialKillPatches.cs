@@ -162,10 +162,7 @@ namespace LethalLegends.Patches
                     Time.time - provocation.time > 3f)
                     return;
 
-                AchievementManager.Unlock("kill_baisse_les_yeux");
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    "[KILL][BRACKEN] Local player provoked anger");
+                AchievementManager.Unlock("kill_baisse_les_yeux"); ;
             }
         }
 
@@ -246,9 +243,6 @@ namespace LethalLegends.Patches
                     return;
 
                 AchievementManager.Unlock("kill_0_iq");
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[KILL][FRIENDLY] Victim={__state.playerUsername}");
             }
         }
 

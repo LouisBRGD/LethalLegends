@@ -34,7 +34,6 @@ namespace LethalLegends.UI
                     LethalLegendsPlugin.Log.LogWarning($"Achievement audio {rarity}: {e.Message}");
                 }
             }
-            LethalLegendsPlugin.Log.LogInfo($"{clips.Count} sons de succes charges.");
         }
 
         // ============================================================

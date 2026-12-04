@@ -1,6 +1,6 @@
 
-using System.Collections.Generic;
-using System.Linq;
+using LethalLegends.Achievements;
+using LethalLegends.Localization;
 using BepInEx.Configuration;
 
 namespace LethalLegends.Titles
@@ -8,6 +8,7 @@ namespace LethalLegends.Titles
     public static class TitleManager
     {
         private static ConfigEntry<string>? selectedTitle;
+        private static readonly Dictionary<string, AchievementDefinition> TitlesByName = new();
 
         public static void Initialize(ConfigFile config)
         {
@@ -53,10 +54,6 @@ namespace LethalLegends.Titles
 
             selectedTitle.Value = title;
 
-            LethalLegendsPlugin.Log.LogInfo(
-                $"Titre équipé : {title}"
-            );
-
             // Informe les autres joueurs du lobby.
             TitleNetworkSync.SendLocalTitle();
 
@@ -73,10 +70,6 @@ namespace LethalLegends.Titles
 
             selectedTitle.Value = "";
 
-            LethalLegendsPlugin.Log.LogInfo(
-                "Titre retiré."
-            );
-
             // Informe les autres joueurs que le titre a été retiré.
             TitleNetworkSync.SendLocalTitle();
         }
@@ -92,6 +85,36 @@ namespace LethalLegends.Titles
                 .Select(achievement => achievement.Title)
                 .Distinct()
                 .ToList();
+        }
+
+        private static void InitializeTitleCache()
+        {
+            foreach (var achievement in AchievementManager.GetAll())
+            {
+                if (!string.IsNullOrEmpty(achievement.Title))
+                {
+                    TitlesByName.TryAdd(
+                        achievement.Title,
+                        achievement
+                    );
+                }
+            }
+        }
+
+        public static string GetLocalizedTitle(string title)
+        {
+            if (string.IsNullOrEmpty(title) ||
+                LocalizationManager.IsFrench)
+            {
+                return title;
+            }
+
+            if (TitlesByName.Count == 0)
+                InitializeTitleCache();
+
+            return TitlesByName.TryGetValue(title, out var achievement)
+                ? achievement.LocalizedTitle
+                : title;
         }
     }
 }

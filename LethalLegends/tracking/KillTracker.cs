@@ -79,12 +79,6 @@ namespace LethalLegends.Tracking
             CheckWeaponAchievements(enemyId, weaponId);
             CheckContextualAchievements();
             CheckEnemyMasteryAchievements();
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[KILL][TRACKER] Enemy={enemyId} | " +
-                $"Weapon={weaponId} | Total={totalKills} | " +
-                $"ByEnemy={enemyKills} | UniqueEnemies={uniqueEnemies}"
-            );
         }
 
         // ============================================================
@@ -439,26 +433,17 @@ namespace LethalLegends.Tracking
             killsWithoutDamage = 0;
             lastJetpackUseTime = float.NegativeInfinity;
             lastKillTime = float.NegativeInfinity;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                "[KILL][ROUND] Contextual tracking reset");
         }
 
         public static void ResetDamageStreak()
         {
             killsWithoutDamage = 0;
             damageVersion++;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                "[KILL][DAMAGE] Kill streak reset");
         }
 
         public static void RecordStunnedEnemyKill()
         {
             AchievementManager.Unlock("kill_palpatine");
-
-            LethalLegendsPlugin.Log.LogInfo(
-                "[KILL][STUN] Stunned enemy killed");
         }
 
         private static void CheckContextualAchievements()
@@ -496,10 +481,6 @@ namespace LethalLegends.Tracking
             }
 
             lastKillTime = currentTime;
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[KILL][CONTEXT] Daily={dailyKills} | " +
-                $"WithoutDamage={killsWithoutDamage}");
         }
 
         // ============================================================
@@ -544,9 +525,6 @@ namespace LethalLegends.Tracking
 
                 UnlockAtThreshold(
                     lastSurvivorKills, 10, "kill_1v9_carry");
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    $"[KILL][SURVIVOR] Kills={lastSurvivorKills}");
             }
         }
 

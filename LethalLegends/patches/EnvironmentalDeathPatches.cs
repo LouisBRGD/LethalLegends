@@ -34,10 +34,6 @@ namespace LethalLegends.Patches
             }
 
             AchievementManager.Unlock(achievementId);
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"Environmental death detected: {achievementId}"
-            );
         }
 
         // ============================================================
@@ -422,10 +418,6 @@ namespace LethalLegends.Patches
                 }
 
                 lastInverseTeleportTime = Time.realtimeSinceStartup;
-
-                LethalLegendsPlugin.Log.LogInfo(
-                    "[INVERSE TELEPORTER] Local player teleported"
-                );
             }
         }
 
@@ -465,10 +457,6 @@ namespace LethalLegends.Patches
                 if (elapsedTime >= 0f &&
                     elapsedTime <= DeathThreshold)
                 {
-                    LethalLegendsPlugin.Log.LogInfo(
-                        $"[INVERSE TELEPORTER] Death after {elapsedTime:F2}s"
-                    );
-
                     Unlock("death_erreur_404");
                 }
             }

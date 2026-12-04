@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using LethalLegends.Localization;
 using UnityEngine;
 using LethalLegends.Achievements;
 
@@ -134,10 +134,28 @@ namespace LethalLegends.UI
                     float y = cy + 59f + (1f - Smooth((elapsed - 0.85f) / 0.4f)) * 8f;
                     float width = Mathf.Min(520f, Screen.width / scale - 24f);
                     float x = cx - width / 2f;
-                    DrawLabel(new Rect(x, y, width, 23f), "SUCCÈS DÉBLOQUÉ !", headingStyle!, rarityColor, textAlpha);
-                    DrawLabel(new Rect(x, y + 23f, width, 37f), achievement.Name, nameStyle!, Color.white, textAlpha);
-                    DrawLabel(new Rect(x, y + 60f, width, 44f), achievement.Description, descriptionStyle!, Color.white, textAlpha);
-                    DrawLabel(new Rect(x, y + 104f, width, 25f), "Titre : " + achievement.Title, titleStyle!, rarityColor, textAlpha);
+                    DrawLabel(
+                        new Rect(x, y, width, 23f),
+                        LocalizationManager.Translate(
+                            "SUCCÈS DÉBLOQUÉ !",
+                            "ACHIEVEMENT UNLOCKED!"),
+                        headingStyle!, rarityColor, textAlpha);
+
+                    DrawLabel(
+                        new Rect(x, y + 23f, width, 37f),
+                        achievement.LocalizedName,
+                        nameStyle!, Color.white, textAlpha);
+
+                    DrawLabel(
+                        new Rect(x, y + 60f, width, 44f),
+                        achievement.LocalizedDescription,
+                        descriptionStyle!, Color.white, textAlpha);
+
+                    DrawLabel(
+                        new Rect(x, y + 104f, width, 25f),
+                        LocalizationManager.Translate("Titre : ", "Title: ")
+                            + achievement.LocalizedTitle,
+                        titleStyle!, rarityColor, textAlpha);
                 }
             }
             finally

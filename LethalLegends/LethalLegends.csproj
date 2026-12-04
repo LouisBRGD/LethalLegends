@@ -78,7 +78,7 @@
     </Reference>
 
     <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>CHEMIN_VERS_DLL\Assembly-CSharp-firstpass.dll</HintPath>
+      <HintPath>libs\Assembly-CSharp-firstpass.dll</HintPath>
       <Private>false</Private>
     </Reference>
 

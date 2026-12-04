@@ -14,7 +14,8 @@ namespace LethalLegends.Achievements.Catalog
             yield return Create(
                 "scrap_debutant",
                 "Débutant",
-                "Ramasser 1 scrap."
+                "Ramasser 1 scrap.",
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -23,7 +24,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Ramasser 100 scraps.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalScrapPickedUp,
-                100
+                100,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -32,7 +34,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Ramasser 1 000 scraps.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalScrapPickedUp,
-                1000
+                1000,
+                visibility: AchievementVisibility.Classic
             );
 
             // ====================================================
@@ -307,7 +310,7 @@ namespace LethalLegends.Achievements.Catalog
             );
 
             yield return Create(
-                "scrap_blck_friday",
+                "scrap_black_friday",
                 "Blck Friday",
                 "Dépenser 2 000 crédits en une seule commande.",
                 AchievementRarity.Hard
@@ -367,7 +370,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Réussir 1 quota.",
                 AchievementRarity.Easy,
                 ProgressKeys.TotalCompletedQuotas,
-                1
+                1,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -376,7 +380,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Réussir 5 quotas.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalCompletedQuotas,
-                5
+                5,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -385,7 +390,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Réussir 20 quotas.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalCompletedQuotas,
-                20
+                20,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -485,7 +491,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Ramasser au moins un exemplaire de chaque type de scrap vanilla.",
                 AchievementRarity.Hard,
                 ProgressKeys.LifetimeScrapTypesCount,
-                ScrapCatalog.TotalCount
+                ScrapCatalog.TotalCount,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -494,7 +501,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Ramasser tous les types de scrap vanilla au cours d'une seule partie.",
                 AchievementRarity.Impossible,
                 ProgressKeys.RunScrapTypesCount,
-                ScrapCatalog.TotalCount
+                ScrapCatalog.TotalCount,
+                visibility: AchievementVisibility.Hint,
+                hint: "Une collection complète en une seule aventure."
             );
         }
 
@@ -504,15 +513,17 @@ namespace LethalLegends.Achievements.Catalog
             string description,
             AchievementRarity rarity = AchievementRarity.Easy,
             string progressKey = "",
-            long progressTarget = 0)
+            long progressTarget = 0,
+            AchievementVisibility visibility = AchievementVisibility.Secret,
+            string hint = "")
         {
             return new AchievementDefinition(
                 id,
                 name,
                 description,
                 name,
-                AchievementVisibility.Classic,
-                "",
+                visibility,
+                hint,
                 rarity,
                 AchievementCategory.ScrapEconomy,
                 progressKey: progressKey,

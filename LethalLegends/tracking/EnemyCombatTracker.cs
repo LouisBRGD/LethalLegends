@@ -37,11 +37,6 @@ namespace LethalLegends.Tracking
                 return;
 
             EnemiesThatDamagedTeammate.Add(enemy);
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[KILL][ALLY DAMAGE] " +
-                $"Enemy={enemy.GetType().Name} | " +
-                $"Player={player.playerUsername}");
         }
 
         public static void RecordTeammateDeath(
@@ -52,11 +47,6 @@ namespace LethalLegends.Tracking
                 return;
 
             EnemiesThatKilledTeammate.Add(enemy);
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[KILL][ALLY DEATH] " +
-                $"Enemy={enemy.GetType().Name} | " +
-                $"Player={player.playerUsername}");
         }
 
         public static void ConfirmKill(EnemyAI enemy)

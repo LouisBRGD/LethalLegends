@@ -50,10 +50,6 @@ namespace LethalLegends.UI
                     UnityEngine.Object.Destroy(texture);
                 }
             }
-
-            LethalLegendsPlugin.Log.LogInfo(
-                $"{icons.Count} icônes de succès chargées."
-            );
         }
 
         public static Texture2D? Get(string achievementId)

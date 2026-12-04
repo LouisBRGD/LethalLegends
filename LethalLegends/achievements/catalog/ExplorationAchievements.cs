@@ -14,7 +14,8 @@ namespace LethalLegends.Achievements.Catalog
                 "exploration_astronaute",
                 "Astronaute",
                 "Atterrir 1 fois sur une lune.",
-                AchievementRarity.Easy
+                AchievementRarity.Easy,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -23,7 +24,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Atterrir 10 fois sur une lune.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalLandings,
-                10
+                10,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -32,7 +34,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Atterrir 100 fois sur une lune.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalLandings,
-                100
+                100,
+                visibility: AchievementVisibility.Classic
             );
 
             // ====================================================
@@ -131,7 +134,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Visiter 5 lunes différentes au cours d'une même partie.",
                 AchievementRarity.Medium,
                 ProgressKeys.RunUniqueMoonsCount,
-                5
+                5,
+                visibility: AchievementVisibility.Hint,
+                hint: "Pourquoi rester au même endroit ?"
             );
 
             yield return Create(
@@ -140,7 +145,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Visiter toutes les lunes gratuites au cours d'une même partie.",
                 AchievementRarity.Medium,
                 ProgressKeys.RunFreeMoonsCount,
-                6
+                6,
+                visibility: AchievementVisibility.Hint,
+                hint: "Voyager sans dépenser un centime."
             );
 
             yield return Create(
@@ -149,7 +156,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Atterrir sur 3 lunes différentes sans mourir.",
                 AchievementRarity.Medium,
                 ProgressKeys.MoonsWithoutDeathCount,
-                3
+                3,
+                visibility: AchievementVisibility.Hint,
+                hint: "Trois destinations sans y laisser ta peau."
             );
 
             yield return Create(
@@ -158,7 +167,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Visiter toutes les lunes accessibles au cours d'une même partie.",
                 AchievementRarity.Hard,
                 ProgressKeys.RunUniqueMoonsCount,
-                11
+                11,
+                visibility: AchievementVisibility.Hint,
+                hint: "Aucun monde ne doit rester inexploré."
             );
 
             yield return Create(
@@ -167,7 +178,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Visiter 5 lunes différentes sans mourir.",
                 AchievementRarity.Hard,
                 ProgressKeys.MoonsWithoutDeathCount,
-                5
+                5,
+                visibility: AchievementVisibility.Hint,
+                hint: "Le voyage est dangereux, telle est la voie."
             );
 
             yield return Create(
@@ -176,7 +189,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Visiter toutes les lunes accessibles au cours d'une même partie sans mourir.",
                 AchievementRarity.Impossible,
                 ProgressKeys.MoonsWithoutDeathCount,
-                11
+                11,
+                visibility: AchievementVisibility.Hint,
+                hint: "Parcours la galaxie sans y laisser ta peau."
             );
 
             yield return Create(
@@ -242,13 +257,16 @@ namespace LethalLegends.Achievements.Catalog
                 "Survivre à 5 journées éclipsées sans mourir entre ces journées au cours d'une même partie.",
                 AchievementRarity.Impossible,
                 ProgressKeys.EclipsedDaysWithoutDeath,
-                5
+                5,
+                visibility: AchievementVisibility.Hint,
+                hint: "Fais des ténèbres ta seconde maison."
             );
 
             yield return Create(
                 "exploration_visiteur",
                 "Visiteur",
-                "Entrer une fois dans une installation."
+                "Entrer une fois dans une installation.",
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -257,7 +275,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Entrer 50 fois dans une installation.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalFacilityEntries,
-                50
+                50,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -266,13 +285,15 @@ namespace LethalLegends.Achievements.Catalog
                 "Entrer 500 fois dans une installation.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalFacilityEntries,
-                500
+                500,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
                 "exploration_prudent",
                 "Prudent",
-                "Utiliser une fois une sortie de secours."
+                "Utiliser une fois une sortie de secours.",
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -281,7 +302,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Utiliser 25 fois une sortie de secours.",
                 AchievementRarity.Medium,
                 ProgressKeys.TotalFireExitUses,
-                25
+                25,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -290,7 +312,8 @@ namespace LethalLegends.Achievements.Catalog
                 "Utiliser 100 fois une sortie de secours.",
                 AchievementRarity.Hard,
                 ProgressKeys.TotalFireExitUses,
-                100
+                100,
+                visibility: AchievementVisibility.Classic
             );
 
             yield return Create(
@@ -397,7 +420,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Rapporter au moins un scrap de chaque lune accessible au cours d'une même partie.",
                 AchievementRarity.Impossible,
                 ProgressKeys.RunScrapMoonsCount,
-                11
+                11,
+                visibility: AchievementVisibility.Hint,
+                hint: "Un souvenir de chaque destination."
             );
 
             yield return Create(
@@ -406,7 +431,9 @@ namespace LethalLegends.Achievements.Catalog
                 "Survivre à 10 quotas consécutifs en visitant 10 lunes différentes.",
                 AchievementRarity.Impossible,
                 ProgressKeys.RunCompletedQuotas,
-                10
+                10,
+                visibility: AchievementVisibility.Hint,
+                hint: "Une carrière exemplaire à travers la galaxie."
             );
         }
 
@@ -416,15 +443,17 @@ namespace LethalLegends.Achievements.Catalog
             string description,
             AchievementRarity rarity = AchievementRarity.Easy,
             string progressKey = "",
-            long progressTarget = 0)
+            long progressTarget = 0,
+            AchievementVisibility visibility = AchievementVisibility.Secret,
+            string hint = "")
         {
             return new AchievementDefinition(
                 id,
                 name,
                 description,
                 name,
-                AchievementVisibility.Classic,
-                "",
+                visibility,
+                hint,
                 rarity,
                 AchievementCategory.Exploration,
                 progressKey: progressKey,

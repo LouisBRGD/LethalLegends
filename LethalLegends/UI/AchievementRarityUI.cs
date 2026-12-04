@@ -1,5 +1,6 @@
 using UnityEngine;
 using LethalLegends.Achievements;
+using LethalLegends.Localization;
 
 namespace LethalLegends.UI
 {
@@ -32,7 +33,25 @@ namespace LethalLegends.UI
 
         public static string GetLabel(AchievementRarity rarity)
         {
-            return rarity.ToString().ToUpperInvariant();
+            return rarity switch
+            {
+                AchievementRarity.Easy =>
+                    LocalizationManager.Translate("FACILE", "EASY"),
+
+                AchievementRarity.Medium =>
+                    LocalizationManager.Translate("MOYEN", "MEDIUM"),
+
+                AchievementRarity.Hard =>
+                    LocalizationManager.Translate("DIFFICILE", "HARD"),
+
+                AchievementRarity.Impossible =>
+                    LocalizationManager.Translate("IMPOSSIBLE", "IMPOSSIBLE"),
+
+                AchievementRarity.Ultimate =>
+                    LocalizationManager.Translate("LÉGENDAIRE", "LEGENDARY"),
+
+                _ => rarity.ToString().ToUpperInvariant()
+            };
         }
     }
 }

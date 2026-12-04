@@ -11,11 +11,11 @@ namespace LethalLegends.Tracking
 
         public static void RecordDeath(string deathType, bool isSpecific = true)
         {
-            long totalDeaths = AchievementProgressManager.Increment(
+            AchievementProgressManager.Increment(
                 ProgressKeys.TotalDeaths
             );
 
-            long deathsByType = AchievementProgressManager.Increment(
+            AchievementProgressManager.Increment(
                 ProgressKeys.DeathsByType(deathType)
             );
 
@@ -23,18 +23,8 @@ namespace LethalLegends.Tracking
                 ? UpdateDeathStreak(deathType)
                 : ResetDeathStreak();
 
-            LethalLegendsPlugin.Log.LogInfo(
-                $"[DEATH TRACKER] Type: {deathType}" +
-                $" | Total: {totalDeaths}" +
-                $" | Deaths by type: {deathsByType}" +
-                $" | Streak: {streak}"
-            );
-
-            AchievementManager.Unlock("first_death");
-
             CheckAchievements(streak);
         }
-
         // ============================================================
         // CONSECUTIVE DEATHS
         // ============================================================

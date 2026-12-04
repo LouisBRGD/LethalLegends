@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using LethalLegends.Localization;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
@@ -16,7 +16,7 @@ using LethalLegends.Tracking;
 
 namespace LethalLegends
 {
-    [BepInPlugin("com.lethallegends.mod", "Lethal Legends", "0.1.0")]
+    [BepInPlugin("com.lethallegends.mod", "Lethal Legends", "1.0.0")]
     [BepInDependency("com.rune580.LethalCompanyInputUtils")]
     public class LethalLegendsPlugin : BaseUnityPlugin
     {
@@ -66,10 +66,11 @@ namespace LethalLegends
         private void Awake()
         {
             Log = Logger;
-            Log.LogInfo("Lethal Legends v0.1.0 chargé !");
+            Log.LogInfo("Lethal Legends v1.0.0 chargé !");
 
             // Sauvegarde et chargement des succès
             AchievementStorage.Initialize(Config);
+            LocalizationManager.Initialize(Config);
             AchievementManager.Initialize();
 
             // Sauvegarde et chargement du titre équipé
@@ -88,7 +89,6 @@ namespace LethalLegends
             // Raccourcis clavier
             keybinds = new LethalLegendsKeybinds();
 
-            keybinds.OpenAchievements.performed += OnOpenAchievements;
             keybinds.ToggleAchievementsMenu.performed +=
                 OnToggleAchievementsMenu;
 
@@ -199,45 +199,6 @@ namespace LethalLegends
         }
 
         // ============================================================
-        // DEBUG ACHIEVEMENTS
-        // ============================================================
-
-        private void OnOpenAchievements(
-            InputAction.CallbackContext context)
-        {
-            string[] testAchievements =
-            {
-                "first_death",
-                "first_steps",
-                "curious"
-            };
-
-            foreach (string achievementId in testAchievements)
-            {
-                if (!AchievementManager.IsUnlocked(achievementId))
-                {
-                    AchievementManager.Unlock(achievementId);
-
-                    Log.LogInfo(
-                        $"TEST : succès {achievementId} débloqué !"
-                    );
-
-                    return;
-                }
-            }
-
-            // Notification de test avec une vraie icône
-            AchievementNotification.Show(
-                new AchievementDefinition(
-                    "first_death",
-                    "Notification de test",
-                    "Test de notification avec icône.",
-                    "Chair à canon"
-                )
-            );
-        }
-
-        // ============================================================
         // GAMEPLAY INPUT LOCK
         // ============================================================
 
@@ -339,8 +300,6 @@ namespace LethalLegends
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-
-            Log.LogInfo("Menu des succès ouvert.");
         }
 
         // ============================================================
@@ -378,8 +337,6 @@ namespace LethalLegends
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-
-            Log.LogInfo("Menu des succès fermé.");
         }
 
         // ============================================================
@@ -412,9 +369,6 @@ namespace LethalLegends
 
             if (keybinds != null)
             {
-                keybinds.OpenAchievements.performed -=
-                    OnOpenAchievements;
-
                 keybinds.ToggleAchievementsMenu.performed -=
                     OnToggleAchievementsMenu;
             }
