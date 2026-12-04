@@ -24,6 +24,10 @@ namespace LethalLegends.Titles
         {
             "✦", "✧", "✶", "✷", "✹", "✺", "✳", "✴"
         };
+        private const float MaxTitleDistance = 15f;
+        private const float VisibilityRefreshInterval = 0.2f;
+        private float nextVisibilityRefreshTime;
+        private MeshRenderer? titleRenderer;
 
         public void Initialize(PlayerControllerB targetPlayer)
         {
@@ -53,8 +57,11 @@ namespace LethalLegends.Titles
             titleText.alignment = TextAlignment.Center;
             titleText.color = Color.white;
 
-            MeshRenderer renderer =
-                titleObject.GetComponent<MeshRenderer>();
+            MeshRenderer renderer = titleObject.GetComponent<MeshRenderer>();
+
+            titleRenderer = renderer;
+            titleRenderer.enabled = false;
+            nextVisibilityRefreshTime = 0f;
 
             Shader shader = Shader.Find("GUI/Text Shader");
 
@@ -87,6 +94,38 @@ namespace LethalLegends.Titles
             UpdateTitle();
         }
 
+        private void UpdateVisibility(Camera camera)
+        {
+            if (titleObject == null || titleRenderer == null)
+                return;
+
+            if (StartOfRound.Instance == null)
+            {
+                titleRenderer.enabled = false;
+                return;
+            }
+
+            Vector3 origin = camera.transform.position;
+            Vector3 target = titleObject.transform.position;
+            Vector3 direction = target - origin;
+
+            if (direction.sqrMagnitude >
+                MaxTitleDistance * MaxTitleDistance)
+            {
+                titleRenderer.enabled = false;
+                return;
+            }
+
+            bool obstructed = Physics.Linecast(
+                origin,
+                target,
+                StartOfRound.Instance.collidersAndRoomMask,
+                QueryTriggerInteraction.Ignore
+            );
+
+            titleRenderer.enabled = !obstructed;
+        }
+
         private void LateUpdate()
         {
             if (player == null ||
@@ -115,25 +154,37 @@ namespace LethalLegends.Titles
 
             Camera? camera = Camera.main;
 
-            if (camera != null)
+            if (camera == null)
             {
-                Vector3 direction =
-                    camera.transform.position -
-                    titleObject.transform.position;
+                if (titleRenderer != null)
+                    titleRenderer.enabled = false;
 
-                direction.y = 0f;
+                return;
+            }
 
-                if (direction.sqrMagnitude > 0.001f)
-                {
-                    titleObject.transform.rotation =
-                        Quaternion.LookRotation(
-                            -direction,
-                            Vector3.up
-                        );
-                }
+            if (currentTime >= nextVisibilityRefreshTime)
+            {
+                nextVisibilityRefreshTime =
+                    currentTime + VisibilityRefreshInterval;
+
+                UpdateVisibility(camera);
+            }
+
+            Vector3 direction =
+                camera.transform.position -
+                titleObject.transform.position;
+
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                titleObject.transform.rotation =
+                    Quaternion.LookRotation(
+                        -direction,
+                        Vector3.up
+                    );
             }
         }
-
         private void UpdateTitle()
         {
             if (player == null || titleText == null)
