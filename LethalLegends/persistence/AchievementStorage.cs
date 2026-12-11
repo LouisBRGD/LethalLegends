@@ -1,6 +1,5 @@
 
-using System;
-using System.Collections.Generic;
+using System.IO;
 using BepInEx.Configuration;
 
 namespace LethalLegends.Persistence
@@ -10,6 +9,7 @@ namespace LethalLegends.Persistence
         private static ConfigFile? configFile;
         private static bool isDirty;
         private static ConfigEntry<string>? savedAchievements;
+        private static ConfigEntry<bool>? resetPending;
 
         // ============================================================
         // INITIALIZATION
@@ -26,6 +26,23 @@ namespace LethalLegends.Persistence
                 "",
                 "Liste des succès débloqués par le joueur."
             );
+            resetPending = config.Bind(
+                "Achievements",
+                "ResetPending",
+                false,
+                "Indique si une réinitialisation de la progression est demandée."
+            );
+
+            try
+            {
+                ApplyPendingReset();
+            }
+            catch (Exception exception)
+            {
+                LethalLegendsPlugin.Log.LogError(
+                    $"Failed to reset achievement progress: {exception}"
+                );
+            }
 
             configFile.SettingChanged += (_, _) => SaveProgress();
             isDirty = true;
@@ -80,6 +97,87 @@ namespace LethalLegends.Persistence
                 key,
                 defaultValue,
                 $"Progression persistante : {key}"
+            );
+        }
+
+        // ============================================================
+        // PROGRESSION RESET
+        // ============================================================
+
+        public static void ResetUnlockedAchievements()
+        {
+            if (savedAchievements == null)
+                throw new InvalidOperationException(
+                    "AchievementStorage n'est pas initialisé."
+                );
+
+            savedAchievements.Value = string.Empty;
+
+            SaveProgress();
+        }
+
+        public static bool IsResetPending()
+        {
+            return resetPending?.Value == true;
+        }
+
+        public static void RequestReset()
+        {
+            if (resetPending == null)
+                throw new InvalidOperationException(
+                    "AchievementStorage n'est pas initialisé."
+                );
+
+            resetPending.Value = true;
+
+            SaveProgress();
+            Flush();
+        }
+
+        private static void ApplyPendingReset()
+        {
+            if (configFile == null || !IsResetPending())
+                return;
+
+            string path = configFile.ConfigFilePath;
+
+            // Sauvegarde de sécurité avant la réinitialisation.
+            configFile.Save();
+            File.Copy(path, path + ".reset.bak", true);
+
+            var lines = File.ReadAllLines(path);
+            var remainingLines = new List<string>();
+
+            bool inProgressSection = false;
+
+            foreach (string line in lines)
+            {
+                string trimmed = line.Trim();
+
+                if (trimmed.StartsWith("[") && trimmed.EndsWith("]"))
+                {
+                    inProgressSection = trimmed == "[Progress]";
+                }
+
+                if (!inProgressSection)
+                    remainingLines.Add(line);
+            }
+
+            File.WriteAllLines(path, remainingLines.ToArray());
+
+            configFile.Reload();
+
+            ResetUnlockedAchievements();
+
+            configFile.Bind("Titles", "SelectedTitle", "").Value = "";
+
+            resetPending!.Value = false;
+
+            SaveProgress();
+            Flush();
+
+            LethalLegendsPlugin.Log.LogInfo(
+                "Achievement progression reset successfully."
             );
         }
 

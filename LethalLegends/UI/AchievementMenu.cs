@@ -2,6 +2,7 @@ using LethalLegends.Localization;
 using UnityEngine;
 using LethalLegends.Achievements;
 using LethalLegends.Titles;
+using LethalLegends.Persistence;
 
 namespace LethalLegends.UI
 {
@@ -11,7 +12,8 @@ namespace LethalLegends.UI
         private static int selectedTab = 0;
         private static int selectedFilter = 0;
         private static int selectedCategory = 0;
-
+        private static bool resetConfirmationOpen;
+        private static readonly Color Danger = new Color(0.65f, 0.18f, 0.20f, 1f);
         public static Action? OnClose;
 
         private static readonly string[] CategoryLabelsFr =
@@ -112,6 +114,19 @@ namespace LethalLegends.UI
             return GUI.Button(rect, GUIContent.none, GUIStyle.none);
         }
 
+        private static bool DangerButton(Rect rect, string label)
+        {
+            CartoonUI.DrawRoundedRect(rect, Danger, 12);
+
+            GUI.Label(rect, label, buttonStyle!);
+
+            return GUI.Button(
+                rect,
+                GUIContent.none,
+                GUIStyle.none
+            );
+        }
+
         public static void Draw()
         {
             InitializeStyles();
@@ -129,6 +144,11 @@ namespace LethalLegends.UI
             try
             {
                 CartoonUI.DrawRoundedRect(new Rect(0f, 0f, viewWidth, viewHeight), Background, 0);
+                if (resetConfirmationOpen)
+                {
+                    DrawResetConfirmation(viewWidth, viewHeight);
+                    return;
+                }
 
                 float margin = 32f;
                 float headerBottom = 156f;
@@ -158,6 +178,27 @@ namespace LethalLegends.UI
                 }
 
                 float tabY = 103f;
+                Rect resetButton = new Rect(
+                    viewWidth - margin - 270f,
+                    tabY,
+                    270f,
+                    43f
+                );
+
+                if (AchievementStorage.IsResetPending())
+                {
+                    GUI.Label(
+                        resetButton,
+                        T("RESET AU REDÉMARRAGE", "RESET ON RESTART"),
+                        goldStyle!
+                    );
+                }
+                else if (DangerButton(
+                    resetButton,
+                    T("RÉINITIALISER", "RESET PROGRESS")))
+                {
+                    resetConfirmationOpen = true;
+                }
                 if (RoundedButton(new Rect(margin, tabY, 205f, 43f), T("SUCCÈS", "ACHIEVEMENTS"), selectedTab == 0))
                 {
                     selectedTab = 0;
@@ -189,6 +230,72 @@ namespace LethalLegends.UI
             finally
             {
                 GUI.matrix = previousMatrix;
+            }
+        }
+
+        // ============================================================
+        // PROGRESSION RESET
+        // ============================================================
+
+        private static void DrawResetConfirmation(
+            float viewWidth,
+            float viewHeight)
+        {
+            CartoonUI.DrawRoundedRect(
+                new Rect(0f, 0f, viewWidth, viewHeight),
+                new Color(0f, 0f, 0f, 0.75f),
+                0
+            );
+
+            const float width = 620f;
+            const float height = 300f;
+
+            Rect panel = new Rect(
+                (viewWidth - width) / 2f,
+                (viewHeight - height) / 2f,
+                width,
+                height
+            );
+
+            CartoonUI.DrawRoundedRect(panel, Sidebar, 20);
+
+            GUI.Label(
+                new Rect(panel.x + 30f, panel.y + 20f, width - 60f, 40f),
+                T("Réinitialiser la progression", "Reset progression"),
+                headingStyle!
+            );
+
+            GUI.Label(
+                new Rect(panel.x + 30f, panel.y + 75f, width - 60f, 75f),
+                T(
+                    "Tous vos succès, compteurs et titres seront réinitialisés. Vos préférences seront conservées.",
+                    "All your achievements, counters and titles will be reset. Your preferences will be preserved."
+                ),
+                mutedStyle!
+            );
+
+            GUI.Label(
+                new Rect(panel.x + 30f, panel.y + 155f, width - 60f, 45f),
+                T(
+                    "Le reset prendra effet au prochain redémarrage du jeu.",
+                    "The reset will take effect the next time you restart the game."
+                ),
+                mutedStyle!
+            );
+
+            if (RoundedButton(
+                new Rect(panel.x + 30f, panel.y + 230f, 270f, 45f),
+                T("ANNULER", "CANCEL")))
+            {
+                resetConfirmationOpen = false;
+            }
+
+            if (DangerButton(
+                new Rect(panel.x + 320f, panel.y + 230f, 270f, 45f),
+                T("CONFIRMER", "CONFIRM")))
+            {
+                AchievementStorage.RequestReset();
+                resetConfirmationOpen = false;
             }
         }
 

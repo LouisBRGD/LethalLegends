@@ -169,5 +169,24 @@ namespace LethalLegends.Achievements
         {
             return GetCollection(key).Count;
         }
+
+        // ============================================================
+        // PROGRESSION RESET
+        // ============================================================
+
+        public static void ResetProgress()
+        {
+            foreach (var entry in Counters.Values)
+            {
+                entry.Value = 0L;
+            }
+
+            foreach (var entry in Values.Values)
+            {
+                entry.Value = string.Empty;
+            }
+
+            AchievementStorage.SaveProgress();
+        }
     }
 }
