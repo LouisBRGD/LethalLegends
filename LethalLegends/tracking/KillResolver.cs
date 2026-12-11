@@ -27,8 +27,8 @@ namespace LethalLegends.Tracking
             }
         }
 
-        private static readonly Dictionary<EnemyAI, HitContext>
-            ActiveHits = new();
+        private static readonly Dictionary<EnemyAI, HitContext> ActiveHits = new();
+        private static readonly Dictionary<EnemyAI, HitContext> LastHits = new();
 
         // ============================================================
         // WEAPON CONTEXT
@@ -76,22 +76,27 @@ namespace LethalLegends.Tracking
             if (ActiveHits.ContainsKey(enemy))
                 return false;
 
-            // Egg explosions do not provide an attacker.
-            // Explosions do not provide an attacker.
             if (attacker == null &&
-                (currentWeaponId == "easter_egg" || currentWeaponId == "landmine"))
+                (currentWeaponId == "easter_egg" ||
+                 currentWeaponId == "landmine"))
             {
                 attacker = currentWeaponAttacker;
             }
 
             if (attacker == null)
+            {
+                LastHits.Remove(enemy);
                 return false;
+            }
 
-            ActiveHits[enemy] = new HitContext(
+            var context = new HitContext(
                 attacker,
                 ResolveWeapon(attacker, hitID),
                 enemy.stunNormalizedTimer > 0f
             );
+
+            ActiveHits[enemy] = context;
+            LastHits[enemy] = context;
 
             if (attacker == GameNetworkManager.Instance?.localPlayerController)
             {
@@ -112,12 +117,14 @@ namespace LethalLegends.Tracking
 
         public static void ConfirmKill(EnemyAI enemy)
         {
-            if (!enemy.isEnemyDead)
+            if (enemy == null || !enemy.isEnemyDead)
                 return;
 
-            if (!ActiveHits.TryGetValue(enemy, out var context))
+            if (!LastHits.TryGetValue(enemy, out var context))
                 return;
 
+            // Consume the context to prevent duplicate kill registration.
+            LastHits.Remove(enemy);
             ActiveHits.Remove(enemy);
 
             var localPlayer =
@@ -137,6 +144,15 @@ namespace LethalLegends.Tracking
             {
                 KillTracker.RecordStunnedEnemyKill();
             }
+        }
+
+        public static void ResetRound()
+        {
+            ActiveHits.Clear();
+            LastHits.Clear();
+
+            currentWeaponAttacker = null;
+            currentWeaponId = string.Empty;
         }
 
         // ============================================================

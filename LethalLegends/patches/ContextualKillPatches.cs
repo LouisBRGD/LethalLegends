@@ -16,6 +16,7 @@ namespace LethalLegends.Patches
         {
             private static void Prefix()
             {
+                KillResolver.ResetRound();
                 KillTracker.ResetRound();
                 EnemyCombatTracker.ResetRound();
                 EnemyCombatNetworkSync.ResetRound();

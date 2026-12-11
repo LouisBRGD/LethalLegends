@@ -185,6 +185,24 @@ namespace LethalLegends.Titles
                     );
             }
         }
+
+        private static string ResolvePlayerTitle(PlayerControllerB player)
+        {
+            var round = StartOfRound.Instance;
+
+            if (round == null || round.ClientPlayerList == null)
+                return string.Empty;
+
+            foreach (var entry in round.ClientPlayerList)
+            {
+                if ((ulong)entry.Value == player.playerClientId)
+                {
+                    return TitleNetworkManager.GetPlayerTitle(entry.Key);
+                }
+            }
+
+            return string.Empty;
+        }
         private void UpdateTitle()
         {
             if (player == null || titleText == null)
@@ -194,8 +212,7 @@ namespace LethalLegends.Titles
 
             string title =
                 manager != null && manager.IsListening
-                    ? TitleNetworkManager.GetPlayerTitle(
-                        player.actualClientId)
+                    ? ResolvePlayerTitle(player)
                     : string.Empty;
 
             bool hasTitle = !string.IsNullOrEmpty(title);

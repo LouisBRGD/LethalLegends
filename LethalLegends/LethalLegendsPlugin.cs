@@ -17,7 +17,7 @@ using System.IO;
 
 namespace LethalLegends
 {
-    [BepInPlugin("com.lethallegends.mod", "Lethal Legends", "1.0.0")]
+    [BepInPlugin("com.lethallegends.mod", "Lethal Legends", "1.0.1")]
     [BepInDependency("com.rune580.LethalCompanyInputUtils")]
     public class LethalLegendsPlugin : BaseUnityPlugin
     {
@@ -165,7 +165,7 @@ namespace LethalLegends
                 if (player == null)
                     continue;
 
-                ulong playerId = player.actualClientId;
+                ulong playerId = player.playerClientId;
 
                 // Ignore les emplacements sans joueur connecté
                 if (!player.isPlayerControlled)
