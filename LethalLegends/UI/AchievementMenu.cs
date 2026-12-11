@@ -3,6 +3,7 @@ using UnityEngine;
 using LethalLegends.Achievements;
 using LethalLegends.Titles;
 using LethalLegends.Persistence;
+using System.Globalization;
 
 namespace LethalLegends.UI
 {
@@ -12,6 +13,35 @@ namespace LethalLegends.UI
         private static int selectedTab = 0;
         private static int selectedFilter = 0;
         private static int selectedCategory = 0;
+        private static string searchQuery = string.Empty;
+        private static string titleSearchQuery = string.Empty;
+        private static int titleSort = 0;
+        private static int selectedRarity = 0;
+        private static readonly string[] RarityFiltersFr =
+        {
+            "TOUTES", "FACILE", "MOYEN", "DIFFICILE",
+            "IMPOSSIBLE", "ULTIME"
+        };
+
+        private static readonly string[] RarityFiltersEn =
+        {
+            "ALL", "EASY", "MEDIUM", "HARD",
+            "IMPOSSIBLE", "ULTIMATE"
+        };
+
+        private static readonly AchievementRarity[] Rarities =
+        {
+            AchievementRarity.Easy,
+            AchievementRarity.Medium,
+            AchievementRarity.Hard,
+            AchievementRarity.Impossible,
+            AchievementRarity.Ultimate
+        };
+        private static GUIStyle? searchStyle;
+        private static readonly CompareInfo SearchComparer =
+            CultureInfo.InvariantCulture.CompareInfo;
+        private const CompareOptions SearchOptions =
+            CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
         private static bool resetConfirmationOpen;
         private static readonly Color Danger = new Color(0.65f, 0.18f, 0.20f, 1f);
         public static Action? OnClose;
@@ -90,6 +120,12 @@ namespace LethalLegends.UI
             cardTitleStyle ??= MakeStyle(13, Gold, false, true, TextAnchor.MiddleCenter);
             cardStatusStyle ??= MakeStyle(12, Green, true, false, TextAnchor.MiddleCenter);
             rarityStyle ??= MakeStyle(12, Color.white, true, false, TextAnchor.MiddleCenter);
+            searchStyle ??= new GUIStyle(GUI.skin.textField)
+            {
+                fontSize = 15,
+                alignment = TextAnchor.MiddleLeft,
+                padding = new RectOffset(12, 12, 0, 0)
+            };
         }
 
         private static GUIStyle MakeStyle(int size, Color color, bool bold = false,
@@ -317,6 +353,49 @@ namespace LethalLegends.UI
             }
         }
 
+        private static bool ContainsSearch(string text, string query)
+        {
+            return !string.IsNullOrEmpty(text)
+                && SearchComparer.IndexOf(
+                    text,
+                    query,
+                    SearchOptions
+                ) >= 0;
+        }
+
+        private static bool MatchesSearch(
+            AchievementDefinition achievement,
+            bool unlocked,
+            string query)
+        {
+            if (string.IsNullOrEmpty(query))
+                return true;
+
+            if (!unlocked &&
+                achievement.Visibility == AchievementVisibility.Secret)
+            {
+                return ContainsSearch(
+                    T("Succès secret", "Secret achievement"),
+                    query
+                );
+            }
+
+            if (ContainsSearch(achievement.LocalizedName, query))
+                return true;
+
+            string description =
+                !unlocked &&
+                achievement.Visibility == AchievementVisibility.Hint
+                    ? achievement.LocalizedHint
+                    : achievement.LocalizedDescription;
+
+            if (ContainsSearch(description, query))
+                return true;
+
+            return unlocked &&
+                ContainsSearch(achievement.LocalizedTitle, query);
+        }
+
         private static void DrawAchievements(Rect area)
         {
             var all = AchievementManager.GetAll().ToList();
@@ -352,27 +431,123 @@ namespace LethalLegends.UI
                     scrollPosition = Vector2.zero;
                 }
             }
+            float searchX = area.x
+            + filters.Length * (buttonWidth + 10f)
+            + 12f;
+
+            float searchWidth = area.xMax - searchX - 49f;
+
+            Rect searchRect = new Rect(
+                searchX,
+                filtersY,
+                searchWidth,
+                39f
+            );
+
+            GUI.SetNextControlName("AchievementSearch");
+
+            string newSearchQuery = GUI.TextField(
+                searchRect,
+                searchQuery,
+                100,
+                searchStyle!
+            );
+
+            if (newSearchQuery != searchQuery)
+            {
+                searchQuery = newSearchQuery;
+                scrollPosition = Vector2.zero;
+            }
+
+            if (string.IsNullOrEmpty(searchQuery) &&
+                GUI.GetNameOfFocusedControl() != "AchievementSearch")
+            {
+                GUI.Label(
+                    new Rect(
+                        searchRect.x + 12f,
+                        searchRect.y,
+                        searchRect.width - 24f,
+                        searchRect.height
+                    ),
+                    T("Rechercher...", "Search..."),
+                    mutedStyle!
+                );
+            }
+
+            if (RoundedButton(
+                new Rect(area.xMax - 39f, filtersY, 39f, 39f),
+                "X"))
+            {
+                searchQuery = string.Empty;
+                scrollPosition = Vector2.zero;
+                GUI.FocusControl(null);
+            }
+
+            float rarityY = filtersY + 49f;
+
+            string[] rarityFilters = LocalizationManager.IsFrench
+                ? RarityFiltersFr
+                : RarityFiltersEn;
+
+            float raritySpacing = 10f;
+
+            float rarityButtonWidth =
+                (area.width - (rarityFilters.Length - 1) * raritySpacing)
+                / rarityFilters.Length;
+
+            for (int i = 0; i < rarityFilters.Length; i++)
+            {
+                Rect rarityRect = new Rect(
+                    area.x + i * (rarityButtonWidth + raritySpacing),
+                    rarityY,
+                    rarityButtonWidth,
+                    39f
+                );
+
+                if (RoundedButton(
+                    rarityRect,
+                    rarityFilters[i],
+                    selectedRarity == i))
+                {
+                    selectedRarity = i;
+                    scrollPosition = Vector2.zero;
+                }
+            }
+
+            string query = searchQuery.Trim();
 
             var filtered = all.Where(a =>
             {
                 bool isUnlocked = AchievementManager.IsUnlocked(a.Id);
+
                 bool statusMatches = selectedFilter == 0
                     || (selectedFilter == 1 && isUnlocked)
                     || (selectedFilter == 2 && !isUnlocked);
+
                 bool categoryMatches = selectedCategory == 0
                     || a.Category == Categories[selectedCategory - 1];
-                return statusMatches && categoryMatches;
+
+                bool rarityMatches = selectedRarity == 0
+                    || ((isUnlocked ||
+                        a.Visibility != AchievementVisibility.Secret)
+                        && a.Rarity == Rarities[selectedRarity - 1]);
+
+                return statusMatches
+                    && categoryMatches
+                    && rarityMatches
+                    && MatchesSearch(a, isUnlocked, query);
+
             }).ToList();
 
-            GUI.Label(new Rect(area.x + 2f, area.y + 193f, area.width - 4f, 28f),
+            GUI.Label(new Rect(area.x + 2f, area.y + 242f, area.width - 4f, 28f),
                 $"{filtered.Count} {T("SUCCÈS", "ACHIEVEMENTS")}", goldStyle!);
 
             Rect scrollArea = new Rect(
-    area.x,
-    area.y + 225f,
-    area.width,
-    Mathf.Max(0f, area.height - 225f)
-);
+                area.x,
+                area.y + 274f,
+                area.width,
+                Mathf.Max(0f, area.height - 274f)
+            );
 
             const float cardHeight = 266f;
             const float cardSpacing = 14f;
@@ -693,13 +868,109 @@ namespace LethalLegends.UI
                 TitleManager.UnequipTitle();
             }
 
-            var titles = TitleManager.GetUnlockedTitles();
-            Rect scrollArea = new Rect(area.x, area.y + 140f,
-                area.width, Mathf.Max(0f, area.height - 140f));
+            float filtersY = area.y + 132f;
+
+            Rect searchRect = new Rect(
+                area.x,
+                filtersY,
+                area.width - 229f,
+                39f
+            );
+
+            GUI.SetNextControlName("TitleSearch");
+
+            string newQuery = GUI.TextField(
+                searchRect,
+                titleSearchQuery,
+                100,
+                searchStyle!
+            );
+
+            if (newQuery != titleSearchQuery)
+            {
+                titleSearchQuery = newQuery;
+                scrollPosition = Vector2.zero;
+            }
+
+            if (string.IsNullOrEmpty(titleSearchQuery) &&
+                GUI.GetNameOfFocusedControl() != "TitleSearch")
+            {
+                GUI.Label(
+                    new Rect(
+                        searchRect.x + 12f,
+                        searchRect.y,
+                        searchRect.width - 24f,
+                        searchRect.height
+                    ),
+                    T("Rechercher un titre...", "Search titles..."),
+                    mutedStyle!
+                );
+            }
+
+            if (RoundedButton(
+                new Rect(area.xMax - 219f, filtersY, 39f, 39f),
+                "X"))
+            {
+                titleSearchQuery = string.Empty;
+                scrollPosition = Vector2.zero;
+                GUI.FocusControl(null);
+            }
+
+            string sortLabel = titleSort switch
+            {
+                1 => "A - Z",
+                2 => "Z - A",
+                _ => T("PAR DÉFAUT", "DEFAULT")
+            };
+
+            if (RoundedButton(
+                new Rect(area.xMax - 170f, filtersY, 170f, 39f),
+                sortLabel))
+            {
+                titleSort = (titleSort + 1) % 3;
+                scrollPosition = Vector2.zero;
+            }
+
+            string query = titleSearchQuery.Trim();
+
+            var titles = TitleManager.GetUnlockedTitles()
+                .Where(title =>
+                    string.IsNullOrEmpty(query) ||
+                    ContainsSearch(
+                        TitleManager.GetLocalizedTitle(title),
+                        query))
+                .ToList();
+
+            if (titleSort == 1)
+            {
+                titles.Sort((a, b) => SearchComparer.Compare(
+                    TitleManager.GetLocalizedTitle(a),
+                    TitleManager.GetLocalizedTitle(b),
+                    SearchOptions));
+            }
+            else if (titleSort == 2)
+            {
+                titles.Sort((a, b) => SearchComparer.Compare(
+                    TitleManager.GetLocalizedTitle(b),
+                    TitleManager.GetLocalizedTitle(a),
+                    SearchOptions));
+            }
+            Rect scrollArea = new Rect(area.x, area.y + 190f, area.width, Mathf.Max(0f, area.height - 190f));
             GUILayout.BeginArea(scrollArea);
             scrollPosition = GUILayout.BeginScrollView(scrollPosition, false, true);
             if (titles.Count == 0)
-                GUILayout.Label(T("Aucun titre débloqué pour le moment.", "No titles unlocked yet."), mutedStyle!);
+            {
+                GUILayout.Label(
+                    string.IsNullOrEmpty(query)
+                        ? T(
+                            "Aucun titre débloqué pour le moment.",
+                            "No titles unlocked yet.")
+                        : T(
+                            "Aucun titre ne correspond à la recherche.",
+                            "No titles match your search."),
+                    mutedStyle!
+                );
+            }
 
             foreach (string title in titles)
             {

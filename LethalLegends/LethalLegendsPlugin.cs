@@ -13,11 +13,10 @@ using GameNetcodeStuff;
 using Unity.Netcode;
 using LethalLegends.Patches;
 using LethalLegends.Tracking;
-using System.IO;
 
 namespace LethalLegends
 {
-    [BepInPlugin("com.lethallegends.mod", "Lethal Legends", "1.0.1")]
+    [BepInPlugin("com.lethallegends.mod", "Lethal Legends", "1.1.0")]
     [BepInDependency("com.rune580.LethalCompanyInputUtils")]
     public class LethalLegendsPlugin : BaseUnityPlugin
     {
